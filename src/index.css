@@ -1,0 +1,65 @@
+@import "./fonts.css";
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ns-bg);
+  color: var(--ns-text);
+  font-family: var(--ns-font-ui);
+}
+
+.ns-shell {
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100vw;
+  background: var(--ns-bg);
+}
+
+.ns-shell button {
+  margin: var(--ns-s-4);
+  height: var(--ns-h-md);
+  padding: 0 var(--ns-s-4);
+  border-radius: var(--ns-r-md);
+  border: 1px solid var(--ns-border);
+  background: var(--ns-surface);
+  color: var(--ns-text);
+  font-family: var(--ns-font-ui);
+  font-size: var(--ns-t-ui);
+  cursor: pointer;
+}
+
+.ns-hotkey-ok,
+.ns-hotkey-fail,
+.ns-fallback {
+  margin: 0 var(--ns-s-4) var(--ns-s-4);
+  font-family: var(--ns-font-ui);
+  font-size: var(--ns-t-ui);
+}
+
+.ns-hotkey-ok {
+  color: var(--ns-text-2);
+}
+
+.ns-hotkey-fail {
+  color: var(--ns-danger);
+}
+
+.ns-fallback {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-s-2);
+  color: var(--ns-text-3);
+}
+
+.ns-fallback input {
+  height: var(--ns-h-md);
+  padding: 0 var(--ns-s-3);
+  border-radius: var(--ns-r-md);
+  border: 1px solid var(--ns-border);
+  background: var(--ns-surface);
+  color: var(--ns-text);
+  font-family: var(--ns-font-mono);
+  font-size: var(--ns-t-ui);
+}

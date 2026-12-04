@@ -1,0 +1,5 @@
+scripts/*.mjs text eol=lf
+scripts/*.cjs text eol=lf
+maquette/exports/novashot.svg text eol=lf
+maquette/exports/novashot-*.svg text eol=lf
+maquette/NovaShot Planche.dc.html text eol=lf

@@ -1,0 +1,90 @@
+.ns-overlay {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.ns-overlay-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+
+.ns-overlay-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ns-veil);
+  pointer-events: none;
+}
+
+/* Mode fenêtre : le voile passe à --ns-veil-strong quand aucune fenêtre n'est sous le
+   curseur (bureau nu). Widget maquette §03. */
+.ns-overlay-veil-strong {
+  position: absolute;
+  inset: 0;
+  background: var(--ns-veil-strong);
+  pointer-events: none;
+}
+
+/* La fenêtre survolée s'allume : deux jetons, pas un de plus (Widget maquette §03).
+   Le hors-champ est assombri par l'ombre étalée, exactement comme le tracé de zone.
+   Aucune transition : la cible change au pixel — un fondu ferait douter de la prise. */
+.ns-overlay-winhl {
+  position: absolute;
+  background: var(--ns-window-fill);
+  border: 1px solid var(--ns-window-line);
+  border-radius: var(--ns-win-radius);
+  box-shadow: 0 0 0 9999px var(--ns-veil-strong);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ns-overlay-marquee {
+  position: absolute;
+  box-shadow: 0 0 0 9999px var(--ns-veil);
+  outline: var(--ns-marquee-w) solid var(--ns-marquee);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Aperçu plein écran : l'écran du curseur est démasqué, cerné du même liséré neutre que
+   le tracé de zone. Aucune teinte plasma — elle vivrait sur les pixels capturés. */
+.ns-overlay-fullframe {
+  position: absolute;
+  inset: 0;
+  outline: var(--ns-marquee-w) solid var(--ns-marquee);
+  outline-offset: -3px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ns-overlay-hud {
+  position: absolute;
+  z-index: 3;
+  background: var(--ns-hud-bg);
+  border: 1px solid var(--ns-hud-line);
+  color: var(--ns-hud-text);
+  font-family: var(--ns-font-mono);
+  font-size: var(--ns-t-mono);
+  font-weight: 500;
+  padding: 3px 6px;
+  border-radius: var(--ns-r-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.25;
+}
+
+/* Le HUD de l'aperçu plein écran se pose au centre de l'écran démasqué. */
+.ns-overlay-hud-center {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--ns-t-ui);
+  padding: 5px 10px;
+}

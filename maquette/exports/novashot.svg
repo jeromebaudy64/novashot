@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 88 88" width="1024" height="1024">
+  <title>NovaShot</title>
+  <g transform="rotate(90 48 48)">
+  <defs><linearGradient id="c" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="84" y2="84"><stop offset="0" stop-color="#bd5a35"></stop><stop offset="0.26" stop-color="#e98254"></stop><stop offset="0.58" stop-color="#efac83"></stop><stop offset="1" stop-color="#ffc18c"></stop></linearGradient></defs>
+  <path d="M 53,17 H 67 A 12,12 0 0 1 79,29 V 67 A 12,12 0 0 1 67,79" fill="none" stroke="url(#c)" stroke-width="10" stroke-linecap="butt"></path>
+  <path d="M 43,79 H 29 A 12,12 0 0 1 17,67 V 29 A 12,12 0 0 1 29,17" fill="none" stroke="url(#c)" stroke-width="10" stroke-linecap="butt"></path>
+  <rect x="35" y="12" width="12" height="12" fill="#ffc18c"></rect>
+  <rect x="49" y="72" width="12" height="12" fill="#bd5a35"></rect>
+  <path d="M 28,38 L 52,62 L 52,48 L 68,58 L 44,34 L 44,48 Z" fill="#e9ebf0"></path>
+  </g>
+</svg>

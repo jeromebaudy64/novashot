@@ -1,0 +1,72 @@
+[package]
+name = "novashot-windows"
+version = "0.1.0"
+edition = "2021"
+description = "Windows implementations of NovaShot OS traits"
+license = "MIT"
+publish = false
+autoexamples = false
+
+[features]
+default = ["wgc"]
+wgc = ["xcap/wgc",
+    "windows/Graphics_Capture",
+    "windows/Graphics_DirectX_Direct3D11",
+    "windows/Win32_Graphics_Direct3D",
+    "windows/Win32_Graphics_Direct3D11",
+    "windows/Win32_Graphics_Dxgi",
+    "windows/Win32_Graphics_Dxgi_Common",
+    "windows/Win32_System_Com",
+    "windows/Win32_System_WinRT_Direct3D11",
+    "windows/Win32_System_WinRT_Graphics_Capture",
+]
+
+[[example]]
+name = "capture_wgc"
+path = "examples/capture_wgc.rs"
+required-features = ["wgc"]
+
+[[example]]
+name = "freeze_bench"
+path = "examples/freeze_bench.rs"
+required-features = ["wgc"]
+
+[[example]]
+name = "session_death_bench"
+path = "examples/session_death_bench.rs"
+required-features = ["wgc"]
+
+[[example]]
+name = "capture_gdi"
+path = "examples/capture_gdi.rs"
+
+[[example]]
+name = "clipboard_bench"
+path = "examples/clipboard_bench.rs"
+
+[dependencies]
+image = "0.25"
+novashot-core = { path = "../novashot-core" }
+windows = { version = "0.62.2", features = [
+    "Wdk_System_SystemServices",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+xcap = { version = "0.9.8", default-features = false }
+
+[dev-dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }

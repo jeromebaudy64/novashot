@@ -1,0 +1,43 @@
+[package]
+name = "novashot"
+version = "0.2.1"
+description = "NovaShot desktop"
+authors = ["Digital Novator"]
+license = "MIT"
+edition = "2021"
+
+[workspace]
+members = [".", "crates/novashot-core", "crates/novashot-windows", "crates/novashot-macos"]
+resolver = "2"
+
+[lib]
+name = "novashot_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.11", features = ["protocol-asset", "tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-global-shortcut = "2.3.2"
+tauri-plugin-drag = "2.1.1"
+tauri-plugin-dialog = "2"
+drag = "2.1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+novashot-core = { path = "crates/novashot-core" }
+tauri-plugin-updater = "2.10.1"
+
+[target.'cfg(windows)'.dependencies]
+novashot-windows = { path = "crates/novashot-windows" }
+# Tampon partagé WebView2 : l'image gelée va au moteur sans corps IPC (même version que wry).
+webview2-com = "0.38"
+windows-core = "0.61"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+novashot-macos = { path = "crates/novashot-macos" }
+
+# Encodeur JPEG / décodeur de référence des tests d'Enregistrer (même crate que novashot-windows).
+[target.'cfg(windows)'.dev-dependencies]
+image = "0.25"

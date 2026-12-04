@@ -1,0 +1,207 @@
+.ns-stack {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--ns-panel);
+  color: var(--ns-text);
+  font-family: var(--ns-font-ui);
+  display: flex;
+  flex-direction: column;
+}
+
+.ns-stack-title {
+  margin: 0;
+  padding: var(--ns-s-5) var(--ns-s-5) 0;
+  font-family: var(--ns-font-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--ns-text);
+}
+
+.ns-stack-grid {
+  flex: 1 1 auto;
+  padding: var(--ns-s-5);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--ns-s-3);
+  align-content: start;
+}
+
+.ns-stack-empty {
+  flex: 1 1 auto;
+  padding: var(--ns-s-7) var(--ns-s-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ns-s-3);
+  text-align: center;
+}
+
+.ns-stack-mark {
+  width: 34px;
+  height: 34px;
+  color: var(--ns-disabled);
+}
+
+.ns-stack-empty h2 {
+  margin: 0;
+  font-family: var(--ns-font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ns-text-2);
+}
+
+.ns-stack-empty p {
+  margin: 0;
+  max-width: 280px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ns-muted);
+}
+
+.ns-stack-empty kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--ns-border-strong);
+  background: var(--ns-surface);
+  color: var(--ns-text-2);
+  font-family: var(--ns-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.stk {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: var(--ns-panel);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-r-md);
+  padding: 9px;
+}
+
+.stk:hover {
+  background: var(--ns-surface);
+  border-color: var(--ns-border-strong);
+}
+
+.th {
+  position: relative;
+  overflow: hidden;
+  height: 74px;
+  border-radius: var(--ns-r-xs);
+  border: 1px solid var(--ns-canvas-edge);
+  background: var(--ns-surface);
+}
+
+.th img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acts {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--ns-veil);
+}
+
+.stk:hover .acts {
+  display: flex;
+}
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ns-r-sm);
+  background: var(--ns-raised);
+  color: var(--ns-text);
+  cursor: pointer;
+}
+
+.tbtn:hover {
+  color: var(--ns-text);
+  background: var(--ns-surface);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-s-2);
+  font-family: var(--ns-font-mono);
+  font-size: 9px;
+  color: var(--ns-faint);
+}
+
+.meta.now {
+  color: var(--ns-plasma);
+}
+
+.meta svg {
+  flex: 0 0 auto;
+}
+
+.ns-stack-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-s-3);
+  padding: 10px var(--ns-s-5);
+  border-top: 1px solid var(--ns-border);
+}
+
+.ns-stack-foot .hint {
+  font-family: var(--ns-font-mono);
+  font-size: 9.5px;
+  color: var(--ns-faint);
+}
+
+.ns-stack-foot .sp {
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ns-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  height: var(--ns-h-sm);
+  padding: 0 14px;
+  border-radius: var(--ns-r-md);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.b-gho {
+  background: transparent;
+  color: var(--ns-text-3);
+}
+
+.b-gho.sm {
+  height: 26px;
+  font-size: 11px;
+  padding: 0 10px;
+}
+
+.ns-stack-foot .hint.fail {
+  color: var(--ns-danger);
+}

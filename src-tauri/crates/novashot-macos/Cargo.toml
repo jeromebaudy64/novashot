@@ -1,0 +1,10 @@
+[package]
+name = "novashot-macos"
+version = "0.1.0"
+edition = "2021"
+description = "macOS implementations of NovaShot OS traits"
+license = "MIT"
+publish = false
+
+[dependencies]
+novashot-core = { path = "../novashot-core" }

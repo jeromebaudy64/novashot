@@ -1,0 +1,83 @@
+/* Barre d'indication de l'overlay — Widget maquette §02 / §04.
+   C'est le SEUL endroit de l'overlay où le plasma est autorisé, et seulement sur le segment
+   actif : il ne franchit jamais le voile ni le bitmap gelé. */
+
+.ns-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--ns-hud-bg);
+  border: 1px solid var(--ns-hud-line);
+  border-radius: var(--ns-r-lg);
+  box-shadow: var(--ns-e2);
+  font-family: var(--ns-font-ui);
+  z-index: 5;
+}
+
+.ns-hint-modes {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--ns-rail);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-r-md);
+}
+
+.ns-hint-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ns-text-3);
+  font-family: inherit;
+  font-size: var(--ns-t-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ns-hint-seg-on {
+  background: var(--ns-plasma-soft);
+  color: var(--ns-plasma);
+  box-shadow: inset 0 0 0 1px var(--ns-plasma-line);
+}
+
+.ns-hint-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--ns-border-mid);
+}
+
+.ns-hint-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ns-muted);
+  font-size: var(--ns-t-xs);
+  white-space: nowrap;
+}
+
+.ns-hint-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--ns-surface);
+  border: 1px solid var(--ns-border-strong);
+  border-radius: var(--ns-r-xs);
+  color: var(--ns-text-2);
+  font-family: var(--ns-font-mono);
+  font-size: var(--ns-t-mono);
+}

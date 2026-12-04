@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     NovaShot — App. Ce qui vit dans une fenêtre.
+     Les jetons --ns-* ci-dessous sont RECOPIÉS VERBATIM du
+     Design System (NovaShot Design System.dc.html, §helmet) :
+     ce fichier doit rendre seul, il ne redéclare donc rien de
+     nouveau et n'invente aucune valeur. Toute modification de
+     jeton se fait au Design System, jamais ici.
+     ============================================================ */
+  :root{
+    /* — 1. Échelle d'interface — bornée par #08090b et #e9ebf0, famille froide. */
+    --ns-bg:#08090b;              /* fond d'écran, fond de page          (marque) */
+    --ns-rail:#0b0d11;            /* rail, gouttière, fond de barre               */
+    --ns-panel:#0d1015;           /* panneau, colonne, carte de fond              */
+    --ns-surface:#12151c;         /* surface : carte, champ, bouton secondaire    */
+    --ns-raised:#191d26;          /* surface élevée : survol, menu, widget        */
+    --ns-border:#1b1f27;          /* bordure par défaut, séparateur               */
+    --ns-border-mid:#262c37;      /* filet appuyé                        (marque) */
+    --ns-border-strong:#3a4150;   /* bordure forte : contrôle, poignée            */
+    --ns-text:#e9ebf0;            /* texte primaire                      (marque) */
+    --ns-text-2:#cbd3df;          /* texte secondaire fort                        */
+    --ns-text-3:#9aa2b0;          /* corps de texte, paragraphe                   */
+    --ns-muted:#8b93a1;           /* libellé, légende                    (marque) */
+    --ns-faint:#6b7280;           /* libellé faible, filet de contrôle   (marque) */
+    --ns-disabled:#4b5261;        /* texte et trait désactivés                    */
+
+    /* — 2. Plasma — les 4 valeurs de marque, exactes, plus 4 dérivées d'état. */
+    --ns-plasma-hi:#ffb888;
+    --ns-plasma:#ff8a3d;          /* accent — état actif, focus, confirmation */
+    --ns-plasma-mid:#ff5e3a;
+    --ns-plasma-deep:#d14a10;
+    --ns-plasma-soft:rgba(255,138,61,.13);
+    --ns-plasma-line:rgba(255,138,61,.42);
+    --ns-focus:rgba(255,138,61,.45);
+    --ns-ring:0 0 0 3px var(--ns-focus);
+
+    /* — 3. Exceptions chromatiques déclarées — les seules. */
+    --ns-annot:#f23d3d;           /* rouge d'annotation, couleur par défaut */
+    --ns-danger:#f23d3d;          /* erreur / destruction — le même rouge   */
+    --ns-danger-soft:rgba(242,61,61,.13);
+    --ns-danger-line:rgba(242,61,61,.42);
+    --ns-success:var(--ns-plasma);        /* la confirmation est plasma, pas verte */
+    --ns-success-soft:var(--ns-plasma-soft);
+
+    /* — 4. Overlay de sélection — déclaré au Design System pour le lot Widget.
+         L'App n'en consomme que la poignée et le HUD de cotes, réemployés
+         tels quels sur une annotation sélectionnée. */
+    --ns-veil:rgba(8,9,11,.55);
+    --ns-veil-strong:rgba(8,9,11,.72);
+    --ns-marquee:#e9ebf0;
+    --ns-marquee-w:1px;
+    --ns-handle:#e9ebf0;
+    --ns-handle-edge:#08090b;
+    --ns-handle-size:8px;
+    --ns-guide:rgba(233,235,240,.38);
+    --ns-hud-bg:rgba(11,13,17,.94);
+    --ns-hud-line:rgba(233,235,240,.14);
+    --ns-hud-text:#e9ebf0;
+    --ns-lift:rgba(233,235,240,.92);      /* aplat clair au repos — 8 % de capture transparaît */
+    --ns-lift-hi:var(--ns-text);          /* survol — l'encre claire pleine, #e9ebf0           */
+    --ns-lift-press:var(--ns-text-2);     /* actif — l'encre descend d'un cran                 */
+    --ns-lift-off:rgba(233,235,240,.40);  /* désactivé — l'aplat s'efface, la capture repasse  */
+    --ns-lift-ink:var(--ns-bg);           /* glyphe et libellé sombres, #08090b                */
+    --ns-lift-ink-off:var(--ns-faint);    /* glyphe désactivé sur aplat clair                  */
+    --ns-lift-edge:rgba(8,9,11,.38);      /* liséré — le seul recours sur capture claire        */
+    --ns-lift-veil:rgba(8,9,11,.30);      /* voile local, posé sur la capture sous les commandes*/
+    --ns-e-lift:0 0 0 1px var(--ns-lift-edge),0 2px 7px rgba(8,9,11,.5);
+    --ns-e-lift-hi:0 0 0 1px var(--ns-lift-edge),0 5px 14px rgba(8,9,11,.6);
+    --ns-corner-d:30px;                   /* diamètre du bouton rond d'angle                   */
+    --ns-corner-off:-7px;                 /* débord — le bouton est à cheval sur l'angle       */
+    --ns-window-fill:rgba(233,235,240,.07);
+    --ns-window-line:rgba(233,235,240,.55);
+
+    /* — 5. Éditeur d'annotation. */
+    --ns-canvas:#0d1015;                  /* aire d'édition autour de l'image */
+    --ns-canvas-edge:rgba(233,235,240,.10);
+    --ns-stroke-thin:2px;
+    --ns-stroke-med:4px;
+    --ns-stroke-thick:6px;
+
+    /* — 6. Chrome de fenêtre. */
+    --ns-titlebar:#12151c;
+    --ns-titlebar-line:#1b1f27;
+    --ns-chrome-dot:#3a4150;              /* feu de fenêtre inactive         */
+    --ns-chrome-dot-hi:#6b7280;
+    --ns-mac-close:#ff5f57;               /* chrome système macOS — §07      */
+    --ns-mac-min:#febc2e;                 /* chrome système macOS — §07      */
+    --ns-mac-zoom:#28c840;                /* chrome système macOS — §07      */
+    --ns-win-radius:10px;                 /* macOS                           */
+    --ns-win-radius-win:8px;              /* Windows                         */
+    --ns-titlebar-h:38px;
+    --ns-titlebar-h-win:32px;
+
+    /* — 7. Typographie. */
+    --ns-font-display:'Space Grotesk',system-ui,sans-serif;
+    --ns-font-ui:'IBM Plex Sans',system-ui,sans-serif;
+    --ns-font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --ns-t-display:44px;
+    --ns-t-title:26px;
+    --ns-t-head:18px;
+    --ns-t-body:14px;
+    --ns-t-ui:13px;
+    --ns-t-sm:12px;
+    --ns-t-xs:10.5px;
+    --ns-t-mono:10px;
+
+    /* — 8. Grille et espacement — base 4, rythme 8. */
+    --ns-s-1:4px;  --ns-s-2:8px;  --ns-s-3:12px; --ns-s-4:16px;
+    --ns-s-5:24px; --ns-s-6:32px; --ns-s-7:48px; --ns-s-8:64px;
+    --ns-h-sm:26px;   /* contrôle compact : barre d'outils          */
+    --ns-h-md:32px;   /* contrôle standard : bouton, champ, segment */
+    --ns-h-lg:38px;   /* contrôle proéminent : action de widget     */
+    --ns-icon:24px;   /* grille d'icône                             */
+
+    /* — 9. Rayons. */
+    --ns-r-xs:4px;
+    --ns-r-sm:6px;
+    --ns-r-md:8px;
+    --ns-r-lg:12px;
+    --ns-r-xl:16px;
+    --ns-r-pill:999px;
+
+    /* — 10. Ombres et élévations. */
+    --ns-e0:none;
+    --ns-e1:0 1px 2px rgba(0,0,0,.5);
+    --ns-e2:0 8px 24px -10px rgba(0,0,0,.72);
+    --ns-e3:0 18px 50px -18px rgba(0,0,0,.86);
+    --ns-e4:0 34px 90px -26px rgba(0,0,0,.92);
+    --ns-e-glow:0 0 0 1px var(--ns-plasma-line),0 8px 26px -8px rgba(255,138,61,.38);
+
+    /* — 11. Mouvement. */
+    --ns-d-1:90ms;
+    --ns-d-2:160ms;
+    --ns-d-3:220ms;
+    --ns-d-4:320ms;
+    --ns-ease-out:cubic-bezier(.16,.84,.44,1);
+    --ns-ease-in:cubic-bezier(.5,0,.84,.33);
+    --ns-ease-std:cubic-bezier(.4,0,.2,1);
+    --ns-ease-pop:cubic-bezier(.22,1.18,.36,1);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--ns-bg);font-family:var(--ns-font-ui);-webkit-font-smoothing:antialiased;color:var(--ns-text)}
+  a{color:var(--ns-plasma);text-decoration:none}
+  a:hover{color:var(--ns-plasma-hi)}
+
+  /* — grammaire de planche, reprise de Digital Novator Planche — */
+  .sec{display:flex;gap:48px;flex-wrap:wrap;padding:44px 0;border-bottom:1px solid var(--ns-border)}
+  .sec-h{display:flex;flex-direction:column;gap:10px;width:210px;flex-shrink:0}
+  .sec-n{font-family:var(--ns-font-mono);font-size:10px;letter-spacing:.16em;color:var(--ns-plasma)}
+  .sec-i{margin:0;font-size:13px;line-height:1.7;color:var(--ns-text-3);text-wrap:pretty}
+  .sec-i b{color:var(--ns-text-2);font-weight:500}
+  .sec-b{flex:1;min-width:600px;display:flex;flex-direction:column;gap:30px}
+  .blk{display:flex;flex-direction:column;gap:12px}
+  .lbl{font-family:var(--ns-font-mono);font-size:9px;letter-spacing:.16em;color:var(--ns-muted)}
+  .mono{font-family:var(--ns-font-mono)}
+  .card{background:var(--ns-panel);border:1px solid var(--ns-border);border-radius:var(--ns-r-lg)}
+  .note{margin:0;font-size:12px;line-height:1.65;color:var(--ns-muted);text-wrap:pretty}
+  .note b{color:var(--ns-text-2);font-weight:500}
+  .grid1{background:var(--ns-border);border:1px solid var(--ns-border);border-radius:var(--ns-r-lg);overflow:hidden;display:grid;gap:1px}
+
+  /* — composants du Design System §03, repris tels quels — */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--ns-font-ui);font-size:12px;font-weight:600;line-height:1;height:var(--ns-h-md);padding:0 14px;border-radius:var(--ns-r-md);border:1px solid transparent;white-space:nowrap}
+  .btn.sm{height:var(--ns-h-sm);padding:0 11px;font-size:11.5px}   /* assemblage : hauteur compacte déclarée --ns-h-sm */
+  .b-pri{background:var(--ns-text);color:var(--ns-bg)}
+  .b-pri.hov{background:var(--ns-text-2)}
+  .b-pri.act{background:var(--ns-text-3)}
+  .b-pri.dis{background:var(--ns-surface);color:var(--ns-disabled)}
+  .b-sec{background:var(--ns-surface);border-color:var(--ns-border-strong);color:var(--ns-text)}
+  .b-sec.hov{background:var(--ns-raised);border-color:var(--ns-faint)}
+  .b-sec.act{background:var(--ns-rail);color:var(--ns-text-2);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+  .b-sec.dis{background:var(--ns-panel);border-color:var(--ns-border);color:var(--ns-disabled)}
+  .b-gho{color:var(--ns-text-3)}
+  .b-gho.hov{background:var(--ns-surface);color:var(--ns-text)}
+  .b-gho.act{background:var(--ns-rail);color:var(--ns-text-2)}
+  .b-gho.dis{color:var(--ns-disabled)}
+  .b-dan{background:var(--ns-danger-soft);border-color:var(--ns-danger-line);color:var(--ns-danger)}
+  .b-dan.hov{background:rgba(242,61,61,.21);border-color:var(--ns-danger)}
+  .b-dan.act{background:var(--ns-danger);border-color:var(--ns-danger);color:var(--ns-bg)}
+  .b-dan.dis{background:transparent;border-color:var(--ns-border);color:var(--ns-disabled)}
+  .foc{box-shadow:var(--ns-ring)}
+
+  .fld{display:flex;align-items:center;gap:7px;width:100%;max-width:184px;height:var(--ns-h-md);background:var(--ns-rail);border:1px solid var(--ns-border-strong);border-radius:var(--ns-r-md);padding:0 10px;font-size:12px;color:var(--ns-muted)}
+  .fld.hov{border-color:var(--ns-faint)}
+  .fld.act{background:var(--ns-panel);border-color:var(--ns-plasma-line);color:var(--ns-text)}
+  .fld.dis{background:var(--ns-panel);border-color:var(--ns-border);color:var(--ns-disabled)}
+  .caret{display:inline-block;width:1.5px;height:14px;background:var(--ns-plasma);animation:ns-caret 1.05s step-end infinite}
+
+  .sw{position:relative;flex:0 0 38px;width:38px;height:22px;border-radius:var(--ns-r-pill);background:var(--ns-surface);border:1px solid var(--ns-border-strong)}
+  .sw i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ns-text-3)}
+  .sw.hov{border-color:var(--ns-faint)}
+  .sw.hov i{background:var(--ns-text-2)}
+  .sw.dis{background:var(--ns-panel);border-color:var(--ns-border)}
+  .sw.dis i{background:var(--ns-disabled)}
+  .sw.on{background:var(--ns-plasma);border-color:var(--ns-plasma)}
+  .sw.on i{left:19px;background:var(--ns-bg)}
+  .sw.on.hov{background:var(--ns-plasma-hi);border-color:var(--ns-plasma-hi)}
+  .sw.on.dis{background:rgba(255,138,61,.26);border-color:transparent}
+  .sw.on.dis i{background:var(--ns-faint)}
+
+  .seg{display:inline-flex;background:var(--ns-rail);border:1px solid var(--ns-border);border-radius:var(--ns-r-md);padding:3px;gap:2px}
+  .seg>span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;line-height:1;color:var(--ns-text-3);padding:6px 9px;border-radius:5px;white-space:nowrap}
+  .seg>span.hov{background:var(--ns-surface);color:var(--ns-text)}
+  .seg>span.on{background:var(--ns-plasma-soft);color:var(--ns-plasma);box-shadow:inset 0 0 0 1px var(--ns-plasma-line)}
+  .seg.dis{background:var(--ns-panel);border-color:var(--ns-border)}
+  .seg.dis>span{color:var(--ns-disabled)}
+  .seg.dis>span.on{background:transparent;color:var(--ns-disabled);box-shadow:inset 0 0 0 1px var(--ns-border)}
+
+  .tbar{display:inline-flex;align-items:center;gap:3px;background:var(--ns-raised);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-lg);padding:5px;box-shadow:var(--ns-e3)}
+  .tbtn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--ns-r-sm);color:var(--ns-text-3)}
+  .tbtn.hov{background:var(--ns-surface);color:var(--ns-text)}
+  .tbtn.on{background:var(--ns-plasma-soft);color:var(--ns-plasma);box-shadow:inset 0 0 0 1px var(--ns-plasma-line)}
+  .tbtn.dis{color:var(--ns-disabled)}
+  .tsep{width:1px;height:20px;background:var(--ns-border-mid);margin:0 4px}
+
+  .hnd{position:absolute;width:var(--ns-handle-size);height:var(--ns-handle-size);margin:-4px 0 0 -4px;background:var(--ns-handle);border:1px solid var(--ns-handle-edge)}
+  .hnd.hov{width:12px;height:12px;margin:-6px 0 0 -6px}
+  .hnd.on{background:var(--ns-plasma);border-color:var(--ns-plasma-deep);width:12px;height:12px;margin:-6px 0 0 -6px}
+
+  .dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(8,9,11,.55)}
+  .dot.hov{transform:scale(1.14)}
+  .dot.on{outline:2px solid var(--ns-text);outline-offset:2px}
+  .dot.dis{opacity:.32}
+
+  .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 7px;font-family:var(--ns-font-mono);font-size:11px;color:var(--ns-text-2);background:var(--ns-surface);border:1px solid var(--ns-border-strong);border-bottom-width:2px;border-radius:var(--ns-r-xs)}
+  .kbd.hov{background:var(--ns-raised);color:var(--ns-text);border-color:var(--ns-faint)}
+  .kbd.on{background:var(--ns-plasma-soft);color:var(--ns-plasma);border-color:var(--ns-plasma-line);border-bottom-width:1px;transform:translateY(1px)}
+  .kbd.sm{min-width:20px;height:20px;padding:0 5px;font-size:9.5px;border-bottom-width:1px}
+
+  .tb{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tb th{font-family:var(--ns-font-mono);font-size:8.5px;letter-spacing:.13em;color:var(--ns-muted);text-align:left;font-weight:400;padding:10px 14px;background:var(--ns-rail);border-bottom:1px solid var(--ns-border)}
+  .tb td{padding:11px 14px;border-bottom:1px solid var(--ns-border);color:var(--ns-text-3);line-height:1.55;vertical-align:top}
+  .tb tr:last-child td{border-bottom:none}
+  .tb td.k{white-space:nowrap;width:1%}
+  .tb td b{color:var(--ns-text);font-weight:500}
+  .tbwrap{background:var(--ns-panel);border:1px solid var(--ns-border);border-radius:var(--ns-r-lg);overflow:hidden}
+
+  /* ============================================================
+     ASSEMBLAGE — classes propres à ce fichier. Aucune valeur
+     nouvelle : tout est composé des jetons ci-dessus.
+     ============================================================ */
+
+  /* — chrome de fenêtre macOS, Design System §07 — */
+  .win{border-radius:var(--ns-win-radius);overflow:hidden;border:1px solid var(--ns-border-mid);box-shadow:var(--ns-e4);background:var(--ns-panel)}
+  .win-bar{position:relative;height:var(--ns-titlebar-h);flex:0 0 var(--ns-titlebar-h);background:var(--ns-titlebar);border-bottom:1px solid var(--ns-titlebar-line);display:flex;align-items:center;gap:var(--ns-s-2);padding:0 13px}
+  .fx{display:flex;gap:var(--ns-s-2);flex:0 0 auto;position:relative;z-index:2}
+  .fx i{display:block;width:11px;height:11px;border-radius:50%}
+  .fx i.c{background:var(--ns-mac-close)}
+  .fx i.m{background:var(--ns-mac-min)}
+  .fx i.z{background:var(--ns-mac-zoom)}
+  .win.off .fx i{background:var(--ns-chrome-dot)}
+  .win-t{position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 430px);text-align:center;font-size:11.5px;font-weight:500;color:var(--ns-text-2);z-index:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .win.off .win-t{color:var(--ns-muted)}
+  .win-r{margin-left:auto;display:flex;align-items:center;gap:var(--ns-s-2);position:relative;z-index:2}
+  .win-foot{background:var(--ns-rail);border-top:1px solid var(--ns-border);display:flex;align-items:center;gap:var(--ns-s-3);padding:var(--ns-s-2) var(--ns-s-3);position:relative}
+
+  /* — aire d'édition — */
+  .canvas{position:relative;background:var(--ns-canvas);padding:var(--ns-s-6) var(--ns-s-5) var(--ns-s-5)}
+  .float-tbar{position:absolute;top:var(--ns-s-3);left:50%;transform:translateX(-50%);z-index:5}
+  .plate{position:relative;border:1px solid var(--ns-canvas-edge);box-shadow:var(--ns-e2)}
+
+  /* — reconstruction d'un contenu capturé : aucune image réelle,
+       uniquement les paliers de l'échelle d'interface — */
+  .shot{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ns-border-mid),var(--ns-surface) 52%,var(--ns-border-mid))}
+  .sw1{position:absolute;display:flex;flex-direction:column;background:var(--ns-panel);border:1px solid var(--ns-border-strong);border-radius:var(--ns-r-sm);overflow:hidden;box-shadow:var(--ns-e2)}
+  .swbar{flex:0 0 17px;background:var(--ns-surface);border-bottom:1px solid var(--ns-border);display:flex;align-items:center;gap:var(--ns-s-1);padding:0 7px}
+  .swbar i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ns-border-strong)}
+  .swbar u{display:block;margin-left:var(--ns-s-2);width:84px;height:4px;border-radius:2px;background:var(--ns-border-strong)}
+  .swbody{flex:1;display:flex;min-height:0}
+  .swside{flex:0 0 22%;background:var(--ns-rail);border-right:1px solid var(--ns-border);padding:9px 8px;display:flex;flex-direction:column;gap:8px}
+  .swmain{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .ln{height:5px;border-radius:3px;background:var(--ns-faint);flex:0 0 5px}
+  .ln.d{background:var(--ns-border-strong)}
+  .ln.b{background:var(--ns-muted)}
+  .ln.t{background:var(--ns-disabled)}
+  .swpop{position:absolute;background:var(--ns-raised);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-sm);box-shadow:var(--ns-e2);padding:10px 11px;display:flex;flex-direction:column;gap:9px}
+
+  /* — annotations posées sur la capture — */
+  .an{position:absolute;z-index:3}
+  .an-rect{position:absolute;border:var(--ns-stroke-med) solid var(--ns-annot);z-index:3}
+  .an-txt{position:absolute;z-index:4;font-family:var(--ns-font-ui);font-weight:600;color:var(--ns-annot);white-space:nowrap;letter-spacing:.01em}
+  .px{position:absolute;z-index:3;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(3,1fr);overflow:hidden}
+  .px i{display:block}
+  .hud{position:absolute;z-index:6;background:var(--ns-hud-bg);border:1px solid var(--ns-hud-line);color:var(--ns-text);font-family:var(--ns-font-mono);font-size:9.5px;padding:3px 6px;border-radius:var(--ns-r-xs);white-space:nowrap}
+
+  /* — barre basse : poignée Glisser — */
+  .dragme{display:inline-flex;align-items:center;gap:var(--ns-s-2);height:var(--ns-h-sm);padding:0 11px;border-radius:var(--ns-r-pill);background:var(--ns-surface);border:1px solid var(--ns-border-strong);color:var(--ns-text-2);font-size:11.5px;font-weight:600}
+  .grip{display:grid;grid-template-columns:repeat(2,2px);gap:2px}
+  .grip i{display:block;width:2px;height:2px;border-radius:50%;background:var(--ns-faint)}
+  .centered{position:absolute;left:50%;transform:translateX(-50%)}
+
+  /* — vignettes de la pile — */
+  .th{position:relative;overflow:hidden;border-radius:var(--ns-r-xs);border:1px solid var(--ns-canvas-edge);background:linear-gradient(135deg,var(--ns-border-mid),var(--ns-surface) 55%,var(--ns-border-mid))}
+  .th i{position:absolute;display:block;background:var(--ns-border-strong);border-radius:2px}
+  .th i.d{background:var(--ns-disabled)}
+  .th i.m{background:var(--ns-faint)}
+  .th i.p{background:var(--ns-panel);border:1px solid var(--ns-border-strong);border-radius:3px}
+  .th i.a{background:transparent;border:2px solid var(--ns-annot);border-radius:1px}
+  .stk{display:flex;flex-direction:column;gap:9px;background:var(--ns-panel);border:1px solid var(--ns-border);border-radius:var(--ns-r-md);padding:9px}
+  .stk.sel{border-color:var(--ns-plasma-line);background:var(--ns-surface);box-shadow:inset 0 0 0 1px var(--ns-plasma-line)}
+  .stk.hov{background:var(--ns-surface);border-color:var(--ns-border-strong)}
+  .meta{display:flex;align-items:center;gap:var(--ns-s-2);font-family:var(--ns-font-mono);font-size:9px;color:var(--ns-faint)}
+
+  /* — ligne de réglage, reprise du Design System §03 — */
+  .row{display:flex;align-items:center;gap:var(--ns-s-4);padding:var(--ns-s-4) 0;border-top:1px solid var(--ns-border)}
+  .row:first-child{border-top:none}
+  .row-l{flex:1;min-width:0}
+  .row-t{display:block;font-size:var(--ns-t-ui);font-weight:500;color:var(--ns-text)}
+  .row-s{display:block;font-size:11.5px;line-height:1.55;color:var(--ns-muted);margin-top:3px;text-wrap:pretty}
+  .grp{font-family:var(--ns-font-mono);font-size:9px;letter-spacing:.16em;color:var(--ns-plasma);padding:var(--ns-s-5) 0 var(--ns-s-2)}
+  .grp:first-child{padding-top:0}
+
+  /* — sélecteur de coin du widget : un écran en réduction, quatre cibles.
+       Le bloc arrondi est un REPÈRE DE POSITION, jamais un dessin de widget :
+       même parti que le Design System §07, qui figure les mêmes quatre coins.
+       La forme du widget appartient au lot Widget et ne se recopie pas ici. — */
+  .crn{position:relative;display:block;flex:0 0 auto;width:138px;height:86px;background:var(--ns-rail);border:1px solid var(--ns-border-strong);border-radius:var(--ns-r-md);overflow:hidden}
+  .crn .mnb{position:absolute;top:0;left:0;right:0;height:9px;background:var(--ns-surface);border-bottom:1px solid var(--ns-border)}
+  .crn .dck{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:60px;height:10px;border-radius:5px;background:var(--ns-surface);border:1px solid var(--ns-border-mid)}
+  .crn u{position:absolute;display:block;width:28px;height:19px;border-radius:var(--ns-r-xs);border:1px dashed var(--ns-border-strong)}
+  .crn u.tl{left:8px;top:14px}
+  .crn u.tr{right:8px;top:14px}
+  .crn u.bl{left:8px;bottom:20px}
+  .crn u.br{right:8px;bottom:20px}
+  .crn u.hov{border-style:solid;border-color:var(--ns-faint);background:var(--ns-surface)}
+  .crn u.on{border-style:solid;border-color:var(--ns-plasma-line);background:var(--ns-raised);box-shadow:var(--ns-e3)}
+  .crn.dis{background:var(--ns-panel);border-color:var(--ns-border)}
+  .crn.dis .mnb,.crn.dis .dck{background:var(--ns-rail);border-color:var(--ns-border)}
+  .crn.dis u{border-color:var(--ns-border)}
+  .crn.dis u.on{background:transparent;border-style:solid;border-color:var(--ns-border);box-shadow:none}
+  .crn-mrg{position:absolute;left:2px;bottom:20px;width:6px;height:19px;border-left:1px dashed var(--ns-plasma-line)}
+
+  @keyframes ns-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.caret{animation:none!important}}
+</style>
+</helmet>
+
+<!-- ============================================================
+     Symboles employés par cette planche : 2 déclinaisons du mark
+     et 12 des 13 icônes du Design System §04. « épingler » n'y
+     figure pas : épingler est un geste du Widget, pas de l'App —
+     un symbole défini et non employé serait un orphelin.
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+  <symbol id="ns-mark" viewBox="0 0 96 96">
+    <g fill="#e9ebf0"><rect x="12" y="12" width="10" height="72"></rect><rect x="12" y="74" width="72" height="10"></rect><rect x="74" y="44" width="10" height="30"></rect><rect x="12" y="12" width="40" height="10"></rect></g>
+    <g fill="#6b7280"><rect x="29" y="52" width="15" height="3"></rect><rect x="29" y="64" width="15" height="3"></rect><rect x="29" y="52" width="3" height="15"></rect><rect x="41" y="52" width="3" height="15"></rect></g>
+    <rect x="44" y="37" width="15" height="15" fill="#ff5e3a"></rect>
+    <rect x="59" y="22" width="15" height="15" fill="#ff8a3d"></rect>
+    <rect x="74" y="7" width="15" height="15" fill="#ffb888"></rect>
+  </symbol>
+  <symbol id="ns-mark-ink" viewBox="0 0 96 96"><g fill="currentColor">
+    <rect x="12" y="12" width="10" height="72"></rect><rect x="12" y="74" width="72" height="10"></rect><rect x="74" y="44" width="10" height="30"></rect><rect x="12" y="12" width="40" height="10"></rect>
+    <g opacity="0.45"><rect x="29" y="52" width="15" height="3"></rect><rect x="29" y="64" width="15" height="3"></rect><rect x="29" y="52" width="3" height="15"></rect><rect x="41" y="52" width="3" height="15"></rect></g>
+    <rect x="44" y="37" width="15" height="15"></rect><rect x="59" y="22" width="15" height="15"></rect><rect x="74" y="7" width="15" height="15"></rect>
+  </g></symbol>
+
+  <symbol id="i-zone" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75">
+      <path d="M9 3.5H3.5V9"></path><path d="M15 3.5h5.5V9"></path><path d="M9 20.5H3.5V15"></path><path d="M15 20.5h5.5V15"></path>
+      <g opacity="0.4" stroke-dasharray="2 3"><path d="M3.5 12h17"></path><path d="M12 3.5v17"></path></g>
+    </g>
+  </symbol>
+  <symbol id="i-window" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="1.6"></rect><path d="M2.6 9.2h18.8"></path></g>
+    <g fill="currentColor"><circle cx="5.7" cy="6.9" r="0.95"></circle><circle cx="8.7" cy="6.9" r="0.95"></circle><circle cx="11.7" cy="6.9" r="0.95"></circle></g>
+  </symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2.6" y="3.9" width="18.8" height="13.4" rx="1.6"></rect><path d="M12 17.3v3.3"></path><path d="M8.4 20.6h7.2"></path></g>
+    <rect x="6.2" y="7.4" width="11.6" height="6.4" fill="currentColor" opacity="0.32"></rect>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4.2 19.8L19.4 4.6"></path><path d="M12.4 4.6h7v7"></path></g>
+  </symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24">
+    <rect x="3.4" y="5.6" width="17.2" height="12.8" rx="1" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+  </symbol>
+  <symbol id="i-text" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4.6 7.2V4.6h14.8v2.6"></path><path d="M12 4.6v14.8"></path><path d="M8.4 19.4h7.2"></path></g>
+  </symbol>
+  <symbol id="i-blur" viewBox="0 0 24 24">
+    <g fill="currentColor">
+      <rect x="3.4" y="4.2" width="5" height="5" opacity="0.9"></rect><rect x="9.6" y="4.2" width="5" height="5" opacity="0.5"></rect><rect x="15.8" y="4.2" width="5" height="5" opacity="0.26"></rect>
+      <rect x="3.4" y="9.8" width="5" height="5" opacity="0.5"></rect><rect x="9.6" y="9.8" width="5" height="5" opacity="0.26"></rect><rect x="15.8" y="9.8" width="5" height="5" opacity="0.72"></rect>
+      <rect x="3.4" y="15.4" width="5" height="5" opacity="0.26"></rect><rect x="9.6" y="15.4" width="5" height="5" opacity="0.82"></rect><rect x="15.8" y="15.4" width="5" height="5" opacity="0.44"></rect>
+    </g>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75">
+      <rect x="8.4" y="8.4" width="12.2" height="12.2" rx="1.6"></rect>
+      <path d="M5.4 15.6H4.6A1.2 1.2 0 0 1 3.4 14.4V4.6A1.2 1.2 0 0 1 4.6 3.4h9.8A1.2 1.2 0 0 1 15.6 4.6v0.8"></path>
+    </g>
+  </symbol>
+  <symbol id="i-save" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75">
+      <path d="M12 3.4v10.6"></path><path d="M7.4 9.4L12 14l4.6-4.6"></path>
+      <path d="M3.6 16.4v2.6a1.4 1.4 0 0 0 1.4 1.4h14a1.4 1.4 0 0 0 1.4-1.4v-2.6"></path>
+    </g>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6.2 6.2l11.6 11.6"></path><path d="M17.8 6.2L6.2 17.8"></path></g>
+  </symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24">
+    <rect x="3.4" y="4.4" width="12.4" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+    <path d="M13.2 12.4l7.8 3.2-3.3 1.1-1.1 3.3z" fill="currentColor"></path>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75">
+      <path d="M3.4 6.6h12.2"></path><path d="M18.6 6.6h2"></path>
+      <path d="M3.4 12h4.2"></path><path d="M10.6 12h10"></path>
+      <path d="M3.4 17.4h9.2"></path><path d="M15.6 17.4h5"></path>
+    </g>
+    <g fill="currentColor"><rect x="15.8" y="4.4" width="2.6" height="4.4" rx="0.8"></rect><rect x="7.8" y="9.8" width="2.6" height="4.4" rx="0.8"></rect><rect x="12.8" y="15.2" width="2.6" height="4.4" rx="0.8"></rect></g>
+  </symbol>
+</defs></svg>
+
+<div style="max-width:1320px;margin:0 auto;padding:60px 56px 88px;display:flex;flex-direction:column;gap:0">
+
+  <!-- ============================ COUVERTURE ============================ -->
+  <div style="display:flex;align-items:flex-end;gap:56px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid var(--ns-border-mid)">
+    <div style="display:flex;flex-direction:column;gap:14px;flex:1;min-width:480px">
+      <span class="mono" style="font-size:10.5px;letter-spacing:.15em;color:var(--ns-plasma)">APP · NOVASHOT · AOÛT 2026</span>
+      <h1 style="margin:0;font-family:var(--ns-font-display);font-weight:700;font-size:var(--ns-t-display);letter-spacing:-.025em;line-height:1.08"><span style="color:var(--ns-muted)">Nova</span>Shot <span style="color:var(--ns-muted)">App</span></h1>
+      <p style="margin:0;max-width:680px;font-size:14.5px;line-height:1.7;color:var(--ns-text-3);text-wrap:pretty">Ce qui vit <span style="color:var(--ns-text)">dans une fenêtre</span> : l'éditeur d'annotation, les réglages, la pile des dix dernières captures. Trois surfaces qui arrivent toutes <span style="color:var(--ns-text)">après coup</span> — la capture est déjà au presse-papiers quand l'une d'elles s'ouvre.</p>
+      <p style="margin:0;max-width:680px;font-size:13px;line-height:1.7;color:var(--ns-muted);text-wrap:pretty">Aucun jeton n'est déclaré ici : les <span class="mono" style="color:var(--ns-text-2)">--ns-*</span> sont recopiés du Design System pour que le fichier rende seul. Les composants — bouton, champ, interrupteur, segment, barre d'outils, poignée, pastille, touche — sont ceux du §03, assemblés, jamais redessinés.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:6px">
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ns-text-2);background:var(--ns-surface);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-md);padding:6px 12px"><span style="width:6px;height:6px;border-radius:50%;background:var(--ns-plasma)"></span>4 outils, pas 5</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ns-text-2);background:var(--ns-surface);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-md);padding:6px 12px"><span style="width:6px;height:6px;border-radius:50%;background:var(--ns-plasma)"></span>Purge explicite</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ns-text-2);background:var(--ns-surface);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-md);padding:6px 12px"><span style="width:6px;height:6px;border-radius:50%;background:var(--ns-plasma)"></span>Une pile, pas une bibliothèque</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ns-text-2);background:var(--ns-surface);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-md);padding:6px 12px"><span style="width:6px;height:6px;border-radius:50%;background:var(--ns-plasma)"></span>macOS dessiné · Windows déclaré au §07</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:20px">
+      <span style="display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:22px;background:var(--ns-rail);border:1px solid var(--ns-border-mid)"><svg width="62" height="62" viewBox="0 0 96 96"><use href="#ns-mark"></use></svg></span>
+      <div style="display:flex;flex-direction:column;gap:6px;padding-bottom:6px">
+        <span class="mono" style="font-size:9.5px;letter-spacing:.14em;color:var(--ns-muted)">ICÔNE D'APP</span>
+        <span class="mono" style="font-size:9.5px;color:var(--ns-muted)">tuile 96 · mark 62</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ 00 OÙ L'APP INTERVIENT ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">00 — LE MOMENT</span>
+      <p class="sec-i">L'App n'est <b>jamais sur le chemin critique</b>. Le seul raccourci global du produit, <span class="mono">⌥S</span>, lève l'overlay ; la capture part au presse-papiers en deux représentations dès que le tracé est relâché. Tout ce qui suit est facultatif.</p>
+      <p class="sec-i">Une fenêtre qui s'ouvre ici n'est jamais une étape obligée : c'est un deuxième geste, choisi.</p>
+    </div>
+    <div class="sec-b">
+      <div class="card" style="padding:24px 22px;display:flex;align-items:center;gap:var(--ns-s-3);flex-wrap:wrap">
+        <span style="display:flex;gap:5px"><span class="kbd on">⌥</span><span class="kbd on">S</span></span>
+        <span style="color:var(--ns-faint);font-size:13px">→</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ns-text-3);background:var(--ns-surface);border:1px solid var(--ns-border);border-radius:var(--ns-r-md);padding:8px 12px"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-zone"></use></svg>overlay de sélection</span>
+        <span style="color:var(--ns-faint);font-size:13px">→</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ns-plasma);background:var(--ns-plasma-soft);border:1px solid var(--ns-plasma-line);border-radius:var(--ns-r-md);padding:8px 12px">presse-papiers ✓<span style="font-weight:400;color:var(--ns-muted)">image + chemin</span></span>
+        <span style="color:var(--ns-faint);font-size:13px">→</span>
+        <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ns-text-3);background:var(--ns-raised);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-xl);padding:8px 12px;box-shadow:var(--ns-e1)">widget flottant</span>
+        <span style="color:var(--ns-faint);font-size:13px">→</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ns-text);background:var(--ns-surface);border:1px solid var(--ns-border-strong);border-radius:var(--ns-r-md);padding:8px 13px"><svg width="14" height="14" viewBox="0 0 96 96"><use href="#ns-mark-ink"></use></svg>cette planche</span>
+      </div>
+      <p class="note">Trois portes d'entrée vers l'App, et une seule est un clic : <b>Annoter</b> depuis le widget ouvre l'éditeur ; l'icône de barre de menus ouvre les <b>réglages</b> et la <b>pile</b>. Aucune ne s'ouvre d'elle-même après une capture — un outil convoqué au milieu d'autre chose ne s'invite pas au premier plan.</p>
+    </div>
+  </div>
+
+  <!-- ============================ 01 L'ÉDITEUR ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">01 — L'ÉDITEUR</span>
+      <p class="sec-i">Une fenêtre, trois bandes : le <b>chrome</b> en haut avec <span class="mono">Enregistrer sous…</span> et <span class="mono">Terminé</span>, l'<b>aire d'édition</b> au centre sur <span class="mono">--ns-canvas</span>, la <b>barre basse</b> avec le zoom, <span class="mono">Glisser</span> et les actions.</p>
+      <p class="sec-i">La barre d'outils <b>flotte</b> au-dessus de l'aire d'édition — c'est le composant <span class="mono">.tbar</span> du §03, avec son ombre <span class="mono">--ns-e3</span>, posé et non encastré.</p>
+      <p class="sec-i">Ci-dessous, une session en cours : l'outil <b style="color:var(--ns-plasma);font-weight:500">rectangle</b> est sélectionné, une flèche et un flou sont déjà posés, le rectangle vient d'être tracé et porte ses poignées.</p>
+    </div>
+    <div class="sec-b">
+
+      <div class="blk">
+        <span class="lbl">ÉDITEUR D'ANNOTATION — FENÊTRE ACTIVE, UN OUTIL EN COURS D'USAGE</span>
+        <div class="win" style="display:flex;flex-direction:column">
+
+          <!-- chrome -->
+          <div class="win-bar">
+            <span class="fx"><i class="c"></i><i class="m"></i><i class="z"></i></span>
+            <span class="win-t">Capture 2026-08-19 à 14.02 — 1284 × 812</span>
+            <span class="win-r">
+              <span class="btn b-sec sm">Enregistrer sous…</span>
+              <span class="btn b-pri sm">Terminé</span>
+            </span>
+          </div>
+
+          <!-- aire d'édition -->
+          <div class="canvas">
+            <span class="tbar float-tbar">
+              <span class="tbtn" title="Flèche"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+              <span class="tbtn on" title="Rectangle"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-rect"></use></svg></span>
+              <span class="tbtn" title="Texte"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-text"></use></svg></span>
+              <span class="tbtn" title="Flou"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-blur"></use></svg></span>
+              <span class="tsep"></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:0 4px">
+                <span class="dot on" style="background:#f23d3d;width:16px;height:16px"></span>
+                <span class="dot" style="background:#ff8a3d;width:16px;height:16px"></span>
+                <span class="dot" style="background:#ffb888;width:16px;height:16px"></span>
+                <span class="dot" style="background:#e9ebf0;width:16px;height:16px"></span>
+                <span class="dot" style="background:#8b93a1;width:16px;height:16px"></span>
+                <span class="dot" style="background:#08090b;width:16px;height:16px;border-color:var(--ns-border-strong)"></span>
+              </span>
+              <span class="tsep"></span>
+              <span style="display:inline-flex;align-items:center;gap:8px;padding:0 6px">
+                <span style="width:16px;height:var(--ns-stroke-thin);background:var(--ns-text-3);border-radius:2px"></span>
+                <span style="width:16px;height:var(--ns-stroke-med);background:var(--ns-plasma);border-radius:2px"></span>
+                <span style="width:16px;height:var(--ns-stroke-thick);background:var(--ns-text-3);border-radius:3px"></span>
+              </span>
+              <span class="tsep"></span>
+              <span class="tbtn" title="Copier"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-copy"></use></svg></span>
+              <span class="tbtn" title="Fermer"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-close"></use></svg></span>
+            </span>
+
+            <div class="plate" style="margin:26px auto 0;max-width:820px">
+              <div class="shot" style="height:344px">
+                <!-- contenu capturé, reconstruit uniquement en paliers d'échelle d'interface -->
+                <div class="sw1" style="left:3.5%;top:7%;width:93%;height:86%">
+                  <div class="swbar"><i></i><i></i><i></i><u></u></div>
+                  <div class="swbody">
+                    <div class="swside">
+                      <span class="ln d" style="width:70%"></span>
+                      <span class="ln" style="width:88%"></span>
+                      <span class="ln" style="width:62%"></span>
+                      <span class="ln t" style="width:80%"></span>
+                      <span class="ln t" style="width:54%"></span>
+                      <span class="ln t" style="width:72%"></span>
+                      <span style="flex:1"></span>
+                      <span class="ln t" style="width:46%"></span>
+                    </div>
+                    <div class="swmain">
+                      <span class="ln b" style="width:38%"></span>
+                      <span class="ln" style="width:84%"></span>
+                      <span class="ln" style="width:76%"></span>
+                      <span class="ln t" style="width:88%"></span>
+                      <span class="ln t" style="width:52%"></span>
+                      <span style="height:11px;flex:0 0 11px"></span>
+                      <span class="ln b" style="width:29%"></span>
+                      <span class="ln t" style="width:80%"></span>
+                      <span class="ln t" style="width:67%"></span>
+                      <span class="ln t" style="width:74%"></span>
+                      <span style="flex:1"></span>
+                      <span class="ln d" style="width:42%"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="swpop" style="left:27%;top:34%;width:31%">
+                  <span class="ln b" style="width:56%"></span>
+                  <span class="ln t" style="width:82%"></span>
+                  <span style="height:1px;flex:0 0 1px;background:var(--ns-border-mid)"></span>
+                  <span class="ln" style="width:64%"></span>
+                  <span class="ln t" style="width:74%"></span>
+                  <span class="ln" style="width:48%"></span>
+                </div>
+
+                <!-- ANNOTATION 1 — flèche posée, trait 4 px -->
+                <svg class="an" width="182" height="106" style="left:5%;top:6%" viewBox="0 0 182 106" aria-hidden="true">
+                  <path d="M10 10 L140 84" style="fill:none;stroke:var(--ns-annot);stroke-width:4;stroke-linecap:round"></path>
+                  <path d="M164 98 L134 92 L143 74 Z" style="fill:var(--ns-annot)"></path>
+                </svg>
+
+                <!-- ANNOTATION 2 — texte posé -->
+                <div class="an-txt" style="left:5.5%;top:2.5%;font-size:13px">à corriger</div>
+
+                <!-- ANNOTATION 3 — flou en mosaïque sur une zone sensible -->
+                <div class="px" style="left:63%;top:22%;width:26%;height:16%">
+                  <i style="background:var(--ns-border-mid)"></i><i style="background:var(--ns-surface)"></i><i style="background:var(--ns-faint)"></i><i style="background:var(--ns-border-strong)"></i><i style="background:var(--ns-surface)"></i><i style="background:var(--ns-disabled)"></i><i style="background:var(--ns-border-mid)"></i>
+                  <i style="background:var(--ns-surface)"></i><i style="background:var(--ns-disabled)"></i><i style="background:var(--ns-border-strong)"></i><i style="background:var(--ns-muted)"></i><i style="background:var(--ns-faint)"></i><i style="background:var(--ns-border-mid)"></i><i style="background:var(--ns-surface)"></i>
+                  <i style="background:var(--ns-border-strong)"></i><i style="background:var(--ns-border-mid)"></i><i style="background:var(--ns-surface)"></i><i style="background:var(--ns-disabled)"></i><i style="background:var(--ns-border-strong)"></i><i style="background:var(--ns-surface)"></i><i style="background:var(--ns-faint)"></i>
+                </div>
+
+                <!-- ANNOTATION 4 — rectangle qui vient d'être tracé, sélectionné -->
+                <div class="an-rect" style="left:25%;top:31%;width:35%;height:44%">
+                  <i class="hnd" style="left:0;top:0"></i><i class="hnd" style="left:50%;top:0"></i><i class="hnd" style="left:100%;top:0"></i>
+                  <i class="hnd" style="left:0;top:50%"></i><i class="hnd" style="left:100%;top:50%"></i>
+                  <i class="hnd" style="left:0;top:100%"></i><i class="hnd" style="left:50%;top:100%"></i><i class="hnd on" style="left:100%;top:100%"></i>
+                </div>
+                <span class="hud" style="left:25%;top:calc(31% + 44% + 9px)">412 × 186</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- barre basse -->
+          <div class="win-foot">
+            <span class="seg">
+              <span>−</span>
+              <span class="mono" style="color:var(--ns-text)">100 %</span>
+              <span>+</span>
+            </span>
+            <span class="btn b-gho sm">Ajuster</span>
+            <span class="mono" style="font-size:9.5px;color:var(--ns-faint)">@2x</span>
+
+            <span class="centered dragme" title="Glisser l'image vers une autre application">
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" style="color:var(--ns-faint)"><use href="#i-drag"></use></svg>
+              Glisser
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+
+            <span style="flex:1"></span>
+            <span class="btn b-gho sm"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-copy"></use></svg>Copier</span>
+            <span class="btn b-sec sm"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-save"></use></svg>Enregistrer</span>
+          </div>
+        </div>
+        <p class="note"><b>Le contenu capturé n'est pas une image.</b> Il est reconstruit avec les paliers de l'échelle d'interface — <span class="mono">--ns-border-mid</span>, <span class="mono">--ns-surface</span>, <span class="mono">--ns-border-strong</span>, <span class="mono">--ns-disabled</span>, <span class="mono">--ns-faint</span>, <span class="mono">--ns-muted</span> — exactement comme la démo d'overlay du Design System §01. Une maquette qui embarquerait une vraie capture mentirait deux fois : sur la palette et sur le contenu.<br><b>Les libellés sont en français</b>, comme toute l'interface du produit : « Enregistrer sous… », « Terminé », « Glisser ». Les captures d'origine montraient un outil anglophone — la langue de l'UI est une règle du projet, pas un héritage de la référence.</p>
+      </div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div class="blk" style="flex:1.2;min-width:340px">
+          <span class="lbl">ANATOMIE — TROIS BANDES, DEUX JETONS DE CHROME</span>
+          <div class="tbwrap">
+            <table class="tb">
+              <tr><th style="width:150px">BANDE</th><th style="width:120px">HAUTEUR</th><th>CE QU'ELLE PORTE</th></tr>
+              <tr><td><b>Chrome</b></td><td class="mono k" style="font-size:10.5px">--ns-titlebar-h<br><span style="color:var(--ns-faint)">38 px</span></td><td>Feux système à gauche, titre centré, <span class="mono">Enregistrer sous…</span> en secondaire et <span class="mono">Terminé</span> en primaire à droite. Fond <span class="mono">--ns-titlebar</span>, filet <span class="mono">--ns-titlebar-line</span>.</td></tr>
+              <tr><td><b>Aire d'édition</b></td><td class="mono k" style="font-size:10.5px">flexible</td><td>Fond <span class="mono">--ns-canvas</span>, capture centrée bordée de <span class="mono">--ns-canvas-edge</span> et posée en <span class="mono">--ns-e2</span>. La barre d'outils flotte à <span class="mono">--ns-s-3</span> du haut.</td></tr>
+              <tr><td><b>Barre basse</b></td><td class="mono k" style="font-size:10.5px">--ns-h-sm<br><span style="color:var(--ns-faint)">+ 2 × --ns-s-2</span></td><td>Zoom à gauche, <span class="mono">Glisser</span> centré sur la fenêtre, actions à droite. Fond <span class="mono">--ns-rail</span>, filet haut <span class="mono">--ns-border</span>.</td></tr>
+            </table>
+          </div>
+          <p class="note">Le rayon de fenêtre est <span class="mono">--ns-win-radius</span> (10 px, macOS) et l'élévation <span class="mono">--ns-e4</span>. Sous Windows, <span class="mono">--ns-win-radius-win</span> et <span class="mono">--ns-titlebar-h-win</span> les remplacent — cette transposition est déclarée au Design System §07 et <b>nulle part ailleurs</b> : aucune fenêtre Windows n'est dessinée ici.</p>
+        </div>
+        <div class="blk" style="flex:1;min-width:470px">
+          <span class="lbl">FENÊTRE INACTIVE — LES FEUX S'ÉTEIGNENT</span>
+          <div class="win off" style="box-shadow:var(--ns-e2)">
+            <div class="win-bar">
+              <span class="fx"><i class="c"></i><i class="m"></i><i class="z"></i></span>
+              <span class="win-t">Capture à 13.47</span>
+              <span class="win-r">
+                <span class="btn b-sec sm dis">Enregistrer sous…</span>
+                <span class="btn b-pri sm dis">Terminé</span>
+              </span>
+            </div>
+            <div style="height:96px;background:var(--ns-canvas);display:flex;align-items:center;justify-content:center">
+              <span class="mono" style="font-size:9.5px;color:var(--ns-disabled)">une seconde capture, au second plan</span>
+            </div>
+          </div>
+          <p class="note">Une fenêtre qui perd le focus éteint ses feux en <span class="mono">--ns-chrome-dot</span> et descend de <span class="mono">--ns-e4</span> à <span class="mono">--ns-e2</span>. Les trois couleurs système <span class="mono">#ff5f57</span> <span class="mono">#febc2e</span> <span class="mono">#28c840</span> sont la <b>seule</b> teinte hors palette de cette planche : elles appartiennent à macOS, pas à NovaShot.</p>
+          <p class="note"><b>Plusieurs éditeurs peuvent coexister.</b> Chaque capture annotée ouvre sa propre fenêtre — rien n'est empilé dans un onglet, rien n'écrase la précédente.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ 02 LES QUATRE OUTILS ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">02 — LES QUATRE OUTILS</span>
+      <p class="sec-i">Flèche, rectangle, texte, flou. <b>Quatre, et c'est tout.</b> Quatre chiffres pour les appeler — <span class="mono">1 2 3 4</span> — dans l'ordre de la barre.</p>
+      <p class="sec-i">Puis deux réglages seulement : une <b>couleur</b> parmi six, une <b>épaisseur</b> parmi trois. Aucune roue chromatique, aucun curseur continu.</p>
+      <p class="sec-i">Ce qui n'est pas dans cette barre n'attend pas sa place : l'ellipse, la ligne, le surligneur et les badges numérotés sont en v2, déclarés au Design System §08.</p>
+    </div>
+    <div class="sec-b">
+
+      <div class="blk">
+        <span class="lbl">LA BARRE, DÉCOMPOSÉE</span>
+        <div class="card" style="padding:26px 22px;display:flex;flex-direction:column;gap:var(--ns-s-5);align-items:center">
+          <span class="tbar">
+            <span class="tbtn" title="Flèche"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+            <span class="tbtn on" title="Rectangle"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-rect"></use></svg></span>
+            <span class="tbtn hov" title="Texte"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-text"></use></svg></span>
+            <span class="tbtn" title="Flou"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-blur"></use></svg></span>
+            <span class="tsep"></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:0 4px">
+              <span class="dot on" style="background:#f23d3d;width:16px;height:16px"></span>
+              <span class="dot" style="background:#ff8a3d;width:16px;height:16px"></span>
+              <span class="dot" style="background:#ffb888;width:16px;height:16px"></span>
+              <span class="dot" style="background:#e9ebf0;width:16px;height:16px"></span>
+              <span class="dot" style="background:#8b93a1;width:16px;height:16px"></span>
+              <span class="dot" style="background:#08090b;width:16px;height:16px;border-color:var(--ns-border-strong)"></span>
+            </span>
+            <span class="tsep"></span>
+            <span style="display:inline-flex;align-items:center;gap:8px;padding:0 6px">
+              <span style="width:16px;height:var(--ns-stroke-thin);background:var(--ns-text-3);border-radius:2px"></span>
+              <span style="width:16px;height:var(--ns-stroke-med);background:var(--ns-plasma);border-radius:2px"></span>
+              <span style="width:16px;height:var(--ns-stroke-thick);background:var(--ns-text-3);border-radius:3px"></span>
+            </span>
+            <span class="tsep"></span>
+            <span class="tbtn" title="Copier"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-copy"></use></svg></span>
+            <span class="tbtn" title="Fermer"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-close"></use></svg></span>
+          </span>
+          <div style="display:flex;align-items:flex-start;gap:var(--ns-s-4);flex-wrap:wrap;justify-content:center">
+            <span style="display:flex;flex-direction:column;align-items:center;gap:9px;width:118px"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);text-align:center">4 OUTILS</span><span class="mono" style="font-size:9.5px;color:var(--ns-muted);text-align:center;line-height:1.6">un seul actif<br>à la fois</span></span>
+            <span style="width:1px;height:44px;background:var(--ns-border)"></span>
+            <span style="display:flex;flex-direction:column;align-items:center;gap:9px;width:118px"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);text-align:center">6 PASTILLES</span><span class="mono" style="font-size:9.5px;color:var(--ns-muted);text-align:center;line-height:1.6">palette fermée<br>sélection en encre</span></span>
+            <span style="width:1px;height:44px;background:var(--ns-border)"></span>
+            <span style="display:flex;flex-direction:column;align-items:center;gap:9px;width:118px"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);text-align:center">3 ÉPAISSEURS</span><span class="mono" style="font-size:9.5px;color:var(--ns-muted);text-align:center;line-height:1.6">2 · 4 · 6 px<br>pas de curseur</span></span>
+            <span style="width:1px;height:44px;background:var(--ns-border)"></span>
+            <span style="display:flex;flex-direction:column;align-items:center;gap:9px;width:118px"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);text-align:center">2 SORTIES</span><span class="mono" style="font-size:9.5px;color:var(--ns-muted);text-align:center;line-height:1.6">copier · fermer<br>toujours à droite</span></span>
+          </div>
+        </div>
+        <p class="note">La <b>pastille sélectionnée se marque en encre claire</b> et non en plasma : un anneau plasma sur une pastille plasma la ferait disparaître. C'est l'unique exception à « actif = plasma » du Design System, reprise ici telle quelle. L'épaisseur active, elle, est bien en plasma — c'est un état d'outil, pas un choix de couleur.</p>
+      </div>
+
+      <div class="blk">
+        <span class="lbl">CE QUE CHAQUE OUTIL POSE SUR LA CAPTURE</span>
+        <div class="grid1" style="grid-template-columns:repeat(4,1fr)">
+
+          <div style="background:var(--ns-panel);padding:18px 16px;display:flex;flex-direction:column;gap:13px">
+            <span style="display:flex;align-items:center;gap:9px"><span class="tbtn on" style="width:26px;height:26px"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span><span style="flex:1;font-size:12.5px;font-weight:600">Flèche</span><span class="kbd sm">1</span></span>
+            <div class="shot" style="height:96px;border-radius:var(--ns-r-sm)">
+              <div class="sw1" style="left:8%;top:14%;width:84%;height:72%"><div class="swbar"><i></i><i></i><i></i></div><div class="swbody"><div class="swmain" style="padding:9px 10px;gap:6px"><span class="ln t" style="width:76%"></span><span class="ln t" style="width:58%"></span><span class="ln" style="width:66%"></span></div></div></div>
+              <svg class="an" width="92" height="58" style="left:12%;top:18%" viewBox="0 0 92 58" aria-hidden="true">
+                <path d="M8 8 L62 42" style="fill:none;stroke:var(--ns-annot);stroke-width:4;stroke-linecap:round"></path>
+                <path d="M80 52 L58 47 L64 33 Z" style="fill:var(--ns-annot)"></path>
+              </svg>
+            </div>
+            <p class="note" style="font-size:11.5px">Deux points : départ, arrivée. La pointe est solidaire du trait — pas de tête réglable, pas de courbure.</p>
+          </div>
+
+          <div style="background:var(--ns-panel);padding:18px 16px;display:flex;flex-direction:column;gap:13px">
+            <span style="display:flex;align-items:center;gap:9px"><span class="tbtn on" style="width:26px;height:26px"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-rect"></use></svg></span><span style="flex:1;font-size:12.5px;font-weight:600">Rectangle</span><span class="kbd sm">2</span></span>
+            <div class="shot" style="height:96px;border-radius:var(--ns-r-sm)">
+              <div class="sw1" style="left:8%;top:14%;width:84%;height:72%"><div class="swbar"><i></i><i></i><i></i></div><div class="swbody"><div class="swmain" style="padding:9px 10px;gap:6px"><span class="ln t" style="width:76%"></span><span class="ln" style="width:58%"></span><span class="ln t" style="width:66%"></span></div></div></div>
+              <div class="an-rect" style="left:18%;top:34%;width:46%;height:40%">
+                <i class="hnd" style="left:0;top:0"></i><i class="hnd" style="left:100%;top:0"></i><i class="hnd" style="left:0;top:100%"></i><i class="hnd on" style="left:100%;top:100%"></i>
+              </div>
+            </div>
+            <p class="note" style="font-size:11.5px">Contour seul, jamais de remplissage : un rectangle plein masquerait ce qu'il désigne. Angles vifs, comme le mark.</p>
+          </div>
+
+          <div style="background:var(--ns-panel);padding:18px 16px;display:flex;flex-direction:column;gap:13px">
+            <span style="display:flex;align-items:center;gap:9px"><span class="tbtn on" style="width:26px;height:26px"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-text"></use></svg></span><span style="flex:1;font-size:12.5px;font-weight:600">Texte</span><span class="kbd sm">3</span></span>
+            <div class="shot" style="height:96px;border-radius:var(--ns-r-sm)">
+              <div class="sw1" style="left:8%;top:14%;width:84%;height:72%"><div class="swbar"><i></i><i></i><i></i></div><div class="swbody"><div class="swmain" style="padding:9px 10px;gap:6px"><span class="ln t" style="width:76%"></span><span style="flex:1"></span><span class="ln t" style="width:46%"></span></div></div></div>
+              <div class="an-txt" style="left:15%;top:36%;font-size:13px;border:1px dashed var(--ns-annot);padding:2px 5px">version 2 ?</div>
+            </div>
+            <p class="note" style="font-size:11.5px">IBM Plex Sans 600, à la couleur de la palette. Le cadre pointillé n'existe que pendant l'édition ; il disparaît à l'export.</p>
+          </div>
+
+          <div style="background:var(--ns-panel);padding:18px 16px;display:flex;flex-direction:column;gap:13px">
+            <span style="display:flex;align-items:center;gap:9px"><span class="tbtn on" style="width:26px;height:26px"><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-blur"></use></svg></span><span style="flex:1;font-size:12.5px;font-weight:600">Flou</span><span class="kbd sm">4</span></span>
+            <div class="shot" style="height:96px;border-radius:var(--ns-r-sm)">
+              <div class="sw1" style="left:8%;top:14%;width:84%;height:72%"><div class="swbar"><i></i><i></i><i></i></div><div class="swbody"><div class="swmain" style="padding:9px 10px;gap:6px"><span class="ln" style="width:76%"></span><span class="ln b" style="width:58%"></span><span class="ln t" style="width:66%"></span></div></div></div>
+              <div class="px" style="left:16%;top:32%;width:50%;height:34%;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)">
+                <i style="background:var(--ns-surface)"></i><i style="background:var(--ns-faint)"></i><i style="background:var(--ns-border-strong)"></i><i style="background:var(--ns-disabled)"></i><i style="background:var(--ns-border-mid)"></i><i style="background:var(--ns-muted)"></i>
+                <i style="background:var(--ns-border-strong)"></i><i style="background:var(--ns-surface)"></i><i style="background:var(--ns-disabled)"></i><i style="background:var(--ns-border-mid)"></i><i style="background:var(--ns-faint)"></i><i style="background:var(--ns-surface)"></i>
+              </div>
+            </div>
+            <p class="note" style="font-size:11.5px">Mosaïque, pas un flou gaussien : la pixellisation est irréversible et se relit comme telle. L'épaisseur fixe la taille du pavé.</p>
+          </div>
+        </div>
+        <p class="note">La couleur d'annotation <span class="mono" style="color:var(--ns-annot)">#f23d3d</span> est la seule teinte qui touche le contenu capturé, et elle est déclarée comme exception au Design System §01. <b>Le plasma ne descend jamais sur la capture</b> — il reste dans le chrome, sur l'outil sélectionné et sur l'épaisseur active.</p>
+      </div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div class="blk" style="flex:1.15;min-width:340px">
+          <span class="lbl">RACCOURCIS DE L'ÉDITEUR — TOUCHES NUES ET ⌘</span>
+          <div class="tbwrap">
+            <table class="tb">
+              <tr><th style="width:130px">TOUCHES</th><th>EFFET</th></tr>
+              <tr><td class="k"><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span></td><td>Flèche · rectangle · texte · flou. Quatre outils, quatre chiffres, dans l'ordre de la barre.</td></tr>
+              <tr><td class="k"><span class="kbd">⌘</span> <span class="kbd">Z</span></td><td>Annule le dernier tracé. <span class="mono" style="font-size:10.5px;color:var(--ns-muted)">⇧⌘Z</span> rétablit.</td></tr>
+              <tr><td class="k"><span class="kbd">⌘</span> <span class="kbd">S</span></td><td><b>Enregistrer sous…</b> — la destination par défaut est celle des réglages.</td></tr>
+              <tr><td class="k"><span class="kbd">⌘</span> <span class="kbd">C</span></td><td>Recopie la version <b>annotée</b> au presse-papiers, sous les deux représentations.</td></tr>
+              <tr><td class="k"><span class="kbd">Échap</span></td><td>Ferme sans écraser : la capture d'origine est déjà au presse-papiers.</td></tr>
+            </table>
+          </div>
+          <p class="note">Table reprise du Design System §06 sans y ajouter une ligne. <b>Aucun de ces raccourcis n'est global</b> : ils ne vivent que dans une fenêtre d'éditeur au premier plan. Le seul raccourci global du produit reste <span class="mono">⌥S</span>.</p>
+        </div>
+        <div class="blk" style="flex:1;min-width:280px">
+          <span class="lbl">CE QUI N'EST PAS DANS LA BARRE — DESIGN SYSTEM §08</span>
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:11px">
+            <div style="display:flex;align-items:center;gap:11px"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-xs);padding:2px 6px">V2</span><span style="flex:1;font-size:12.5px;color:var(--ns-text-3)">Ellipse · ligne · surligneur</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding-top:11px;border-top:1px solid var(--ns-border)"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-xs);padding:2px 6px">V2</span><span style="flex:1;font-size:12.5px;color:var(--ns-text-3)">Badges numérotés · encadré</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding-top:11px;border-top:1px solid var(--ns-border)"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-xs);padding:2px 6px">HORS</span><span style="flex:1;font-size:12.5px;color:var(--ns-text-3)">Recadrage — la zone se choisit à l'overlay</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding-top:11px;border-top:1px solid var(--ns-border)"><span class="mono" style="font-size:8.5px;letter-spacing:.13em;color:var(--ns-faint);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-xs);padding:2px 6px">HORS</span><span style="flex:1;font-size:12.5px;color:var(--ns-text-3)">Partage, lien public — v2 également</span></div>
+          </div>
+          <p class="note">La barre <b>ne garde aucune place</b> pour ces outils : pas de séparateur en attente, pas de bouton grisé. Une v1 qui réserve un emplacement a déjà glissé.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ 03 LA BARRE BASSE ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">03 — LA BARRE BASSE</span>
+      <p class="sec-i">Trois choses, dans cet ordre : ce qu'on <b>voit</b> (le zoom), ce qu'on <b>emporte</b> (<span class="mono">Glisser</span>), ce qu'on <b>rend</b> (copier, enregistrer).</p>
+      <p class="sec-i"><span class="mono">Glisser</span> est la poignée de glisser-déposer : on attrape l'image ici pour la lâcher dans une autre application. Elle est <b>centrée sur la fenêtre</b> parce qu'elle n'appartient à aucun des deux camps.</p>
+    </div>
+    <div class="sec-b">
+
+      <div class="blk">
+        <span class="lbl">LA BARRE EN ENTIER</span>
+        <div style="background:var(--ns-rail);border:1px solid var(--ns-border);border-radius:var(--ns-r-lg);padding:26px 22px">
+          <div class="win-foot" style="border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-md);background:var(--ns-panel)">
+            <span class="seg"><span>−</span><span class="mono" style="color:var(--ns-text)">100 %</span><span>+</span></span>
+            <span class="btn b-gho sm">Ajuster</span>
+            <span class="mono" style="font-size:9.5px;color:var(--ns-faint)">@2x</span>
+            <span class="centered dragme">
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" style="color:var(--ns-faint)"><use href="#i-drag"></use></svg>
+              Glisser
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span style="flex:1"></span>
+            <span class="btn b-gho sm"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-copy"></use></svg>Copier</span>
+            <span class="btn b-sec sm"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-save"></use></svg>Enregistrer</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+
+        <div class="blk" style="flex:1;min-width:270px">
+          <span class="lbl">ZOOM — TROIS ÉTATS</span>
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:15px">
+            <div style="display:flex;align-items:center;gap:11px"><span class="seg"><span>−</span><span class="mono" style="color:var(--ns-text)">100 %</span><span>+</span></span><span class="mono" style="font-size:9.5px;color:var(--ns-faint)">taille réelle</span></div>
+            <div style="display:flex;align-items:center;gap:11px"><span class="seg"><span class="hov">−</span><span class="mono" style="color:var(--ns-text)">64 %</span><span>+</span></span><span class="mono" style="font-size:9.5px;color:var(--ns-faint)">ajusté à la fenêtre</span></div>
+            <div style="display:flex;align-items:center;gap:11px"><span class="seg"><span>−</span><span class="mono" style="color:var(--ns-text)">200 %</span><span class="hov">+</span></span><span class="mono" style="font-size:9.5px;color:var(--ns-faint)">maximum</span></div>
+            <p class="note" style="padding-top:13px;border-top:1px solid var(--ns-border)">Le zoom change ce qu'on <b>voit</b>, jamais ce qu'on <b>exporte</b> : le fichier reste à l'échelle de l'écran d'origine, <span class="mono">@1x</span> ou <span class="mono">@2x</span>. Le libellé d'échelle, à droite du zoom, le rappelle en permanence.</p>
+          </div>
+        </div>
+
+        <div class="blk" style="flex:1;min-width:270px">
+          <span class="lbl">DRAG ME — REPOS, SURVOL, GLISSEMENT</span>
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;align-items:center">
+            <span class="dragme">
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" style="color:var(--ns-faint)"><use href="#i-drag"></use></svg>
+              Glisser
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="dragme" style="background:var(--ns-raised);border-color:var(--ns-faint);color:var(--ns-text)">
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" style="color:var(--ns-text-3)"><use href="#i-drag"></use></svg>
+              Glisser
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="dragme" style="background:var(--ns-plasma-soft);border-color:var(--ns-plasma-line);color:var(--ns-plasma)">
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-drag"></use></svg>
+              Glisser
+              <span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <p class="note" style="padding-top:13px;border-top:1px solid var(--ns-border);width:100%">Au repos <span class="mono">--ns-surface</span>, au survol <span class="mono">--ns-raised</span>, <b>pendant le glissement</b> en plasma : c'est un état, et l'état est la seule chose que le plasma a le droit de dire. La vignette qui suit le curseur est dessinée par le système, pas par nous.</p>
+          </div>
+        </div>
+
+        <div class="blk" style="flex:1;min-width:270px">
+          <span class="lbl">ACTIONS — CE QU'ELLES RENDENT</span>
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="btn b-gho sm" style="flex:0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-copy"></use></svg>Copier</span>
+              <span style="flex:1;font-size:11.5px;line-height:1.55;color:var(--ns-muted)">Remplace le presse-papiers par la version annotée — image <i>et</i> chemin.</span>
+              <span class="kbd sm">⌘C</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--ns-border)">
+              <span class="btn b-sec sm" style="flex:0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#i-save"></use></svg>Enregistrer</span>
+              <span style="flex:1;font-size:11.5px;line-height:1.55;color:var(--ns-muted)">Écrit dans le dossier des réglages, sans boîte de dialogue.</span>
+              <span class="kbd sm">⌘S</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--ns-border)">
+              <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:var(--ns-h-sm);padding:0 11px;border-radius:var(--ns-r-md);background:var(--ns-plasma-soft);border:1px solid var(--ns-plasma-line);color:var(--ns-plasma);font-size:11.5px;font-weight:600">Copié ✓</span>
+              <span style="flex:1;font-size:11.5px;line-height:1.55;color:var(--ns-muted)">La confirmation prend le plasma, pas un vert : <span class="mono">--ns-success</span> est un alias.</span>
+            </div>
+          </div>
+          <p class="note">Pas de bouton de partage : le partage <b>est</b> le presse-papiers. Le lien public est en v2, Design System §08 item 04.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ 04 LES RÉGLAGES ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">04 — LES RÉGLAGES</span>
+      <p class="sec-i">Une fenêtre, une colonne, quatre groupes : le <b>raccourci</b>, la <b>destination</b>, le <b>format</b>, le <b>dossier temporaire</b>. Rien n'est replié, rien n'a de sous-menu.</p>
+      <p class="sec-i">C'est court parce que le produit est court. Un réglage de plus voudrait dire une décision non prise.</p>
+      <p class="sec-i">Le presse-papiers, lui, ne se règle pas : il est le produit. On peut choisir ce qui l'accompagne, pas s'en passer.</p>
+    </div>
+    <div class="sec-b">
+
+      <div class="blk">
+        <span class="lbl">FENÊTRE DE RÉGLAGES</span>
+        <div class="win" style="max-width:none">
+          <div class="win-bar">
+            <span class="fx"><i class="c"></i><i class="m"></i><i class="z"></i></span>
+            <span class="win-t">Réglages</span>
+            <span class="win-r"><svg width="15" height="15" viewBox="0 0 24 24" style="color:var(--ns-faint)"><use href="#i-settings"></use></svg></span>
+          </div>
+          <div style="padding:var(--ns-s-5) var(--ns-s-6) var(--ns-s-5);background:var(--ns-panel)">
+
+            <div class="grp">RACCOURCI</div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Déclencher la capture</span>
+                <span class="row-s">Le seul raccourci global de NovaShot. <span class="mono">⌥</span> est la touche de la famille Nova — Design System §06.</span>
+              </span>
+              <span style="display:flex;gap:5px"><span class="kbd on">⌥</span><span class="kbd on">S</span></span>
+              <span class="btn b-gho sm">Modifier…</span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Raccourcis de l'éditeur</span>
+                <span class="row-s">Touches nues et <span class="mono">⌘</span>, actives uniquement dans une fenêtre d'annotation. Non modifiables.</span>
+              </span>
+              <span style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:330px">
+                <span class="kbd sm">1</span><span class="kbd sm">2</span><span class="kbd sm">3</span><span class="kbd sm">4</span>
+                <span style="width:6px"></span>
+                <span class="kbd sm">⌘Z</span><span class="kbd sm">⇧⌘Z</span><span class="kbd sm">⌘S</span><span class="kbd sm">⌘C</span><span class="kbd sm">Échap</span>
+              </span>
+            </div>
+
+            <div class="grp">DESTINATION</div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Presse-papiers</span>
+                <span class="row-s">Automatique, en deux représentations : l'image et le chemin du fichier. <b style="color:var(--ns-text-2);font-weight:500">Ne se désactive pas</b> — c'est le geste du produit.</span>
+              </span>
+              <span class="mono" style="font-size:10px;color:var(--ns-muted)">image + chemin</span>
+              <span class="sw on dis"><i></i></span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Dossier de sauvegarde</span>
+                <span class="row-s">Là où <span class="mono">Enregistrer</span> écrit, sans demander.</span>
+              </span>
+              <span class="fld" style="max-width:none;width:290px"><svg width="13" height="13" viewBox="0 0 24 24" style="color:var(--ns-faint);flex:0 0 13px"><use href="#i-save"></use></svg><span class="mono" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">~/Images/NovaShot</span></span>
+              <span class="btn b-sec sm">Choisir…</span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Nom de fichier</span>
+                <span class="row-s">Motif appliqué à chaque capture. La date évite la collision, le compteur évite l'écrasement.</span>
+              </span>
+              <span class="fld act" style="max-width:none;width:290px"><span class="mono" style="font-size:10.5px">Capture {date} à {heure}<span class="caret"></span></span></span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Ouvrir l'éditeur après la capture</span>
+                <span class="row-s">Éteint par défaut : la capture est déjà collable, l'annotation est un second geste.</span>
+              </span>
+              <span class="sw"><i></i></span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Afficher le widget flottant</span>
+                <span class="row-s">La confirmation « Copié ✓ » et les quatre actions. S'efface seul.</span>
+              </span>
+              <span class="sw on"><i></i></span>
+            </div>
+
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Coin d'apparition du widget</span>
+                <span class="row-s">Où il se pose sur l'écran actif. <b style="color:var(--ns-text-2);font-weight:500">Bas-gauche</b> par défaut, à <span class="mono">24 px</span> du bord et <span class="mono">24 px</span> au-dessus du Dock — Design System §07. Les quatre coins se valent : on désigne celui qu'on veut.</span>
+              </span>
+              <span class="crn">
+                <i class="mnb"></i><i class="dck"></i>
+                <u class="tl"></u><u class="tr"></u><u class="br"></u><u class="bl on"></u>
+              </span>
+            </div>
+
+            <div class="grp">FORMAT ET QUALITÉ</div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Format</span>
+                <span class="row-s">PNG par défaut : sans perte, avec canal alpha pour l'ombre des captures de fenêtre.</span>
+              </span>
+              <span class="seg">
+                <span class="on">PNG</span>
+                <span>JPEG</span>
+              </span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Qualité</span>
+                <span class="row-s">Sans effet en PNG — le segment reste visible, désactivé, pour que le lien avec le format ci-dessus se lise.</span>
+              </span>
+              <span class="seg dis">
+                <span>Standard</span>
+                <span class="on">Élevée</span>
+                <span>Maximale</span>
+              </span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Échelle</span>
+                <span class="row-s">La capture prend l'échelle de son écran. Forcer <span class="mono">@1x</span> divise le poids par quatre sur un écran Retina.</span>
+              </span>
+              <span class="seg">
+                <span>@1x</span>
+                <span class="on">Écran d'origine</span>
+              </span>
+            </div>
+
+            <div class="grp" style="color:var(--ns-danger)">DOSSIER TEMPORAIRE</div>
+            <div class="row" style="border-top-color:var(--ns-danger-line)">
+              <span class="row-l">
+                <span class="row-t">Chaque capture écrit un fichier</span>
+                <span class="row-s">C'est la contrepartie du presse-papiers à deux représentations : pour qu'un terminal reçoive un <b style="color:var(--ns-text-2);font-weight:500">chemin</b>, il faut qu'un fichier existe. Il s'accumule ici.</span>
+              </span>
+              <span class="fld" style="max-width:none;width:290px"><svg width="13" height="13" viewBox="0 0 24 24" style="color:var(--ns-faint);flex:0 0 13px"><use href="#i-settings"></use></svg><span class="mono" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">~/Library/Caches/NovaShot</span></span>
+              <span class="btn b-sec sm">Révéler</span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Purger automatiquement</span>
+                <span class="row-s">Supprime les fichiers plus vieux que le délai choisi. Les captures déjà enregistrées ailleurs ne sont jamais touchées.</span>
+              </span>
+              <span class="seg">
+                <span>24 h</span>
+                <span class="on">7 jours</span>
+                <span>30 jours</span>
+              </span>
+              <span class="sw on"><i></i></span>
+            </div>
+            <div class="row">
+              <span class="row-l">
+                <span class="row-t">Occupation actuelle</span>
+                <span class="row-s">Mise à jour à l'ouverture de la fenêtre.</span>
+              </span>
+              <span class="mono" style="font-size:11.5px;color:var(--ns-text-2)">34 fichiers · 212 Mo</span>
+              <span class="btn b-dan sm">Purger maintenant</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:var(--ns-s-2);justify-content:flex-end;padding-top:var(--ns-s-5);margin-top:var(--ns-s-2);border-top:1px solid var(--ns-border)">
+              <span class="btn b-gho">Réinitialiser</span>
+              <span class="btn b-pri">Terminé</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">Les chemins affichés sont des <b>exemples</b>, repris de la table du Design System §07 : aucun chemin de machine réelle, aucun nom d'utilisateur, aucun quota ne figure dans cette planche.</p>
+      </div>
+
+      <div class="blk">
+        <span class="lbl">SÉLECTEUR DE COIN — SES ÉTATS</span>
+        <div style="display:flex;gap:var(--ns-s-4);flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-start">
+            <span class="crn">
+              <i class="mnb"></i><i class="dck"></i>
+              <u class="tl"></u><u class="tr"></u><u class="br"></u><u class="bl on"></u>
+              <span class="crn-mrg"></span><span class="mono" style="position:absolute;left:5px;bottom:42px;font-size:8px;color:var(--ns-plasma)">24 px</span>
+            </span>
+            <span class="mono" style="font-size:8.5px;letter-spacing:.1em;color:var(--ns-plasma)">BAS-GAUCHE — DÉFAUT</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-start">
+            <span class="crn">
+              <i class="mnb"></i><i class="dck"></i>
+              <u class="tl"></u><u class="tr"></u><u class="bl"></u><u class="br on"></u>
+            </span>
+            <span class="mono" style="font-size:8.5px;letter-spacing:.1em;color:var(--ns-faint)">BAS-DROITE</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-start">
+            <span class="crn">
+              <i class="mnb"></i><i class="dck"></i>
+              <u class="tr"></u><u class="bl"></u><u class="br"></u><u class="tl on"></u>
+            </span>
+            <span class="mono" style="font-size:8.5px;letter-spacing:.1em;color:var(--ns-faint)">HAUT-GAUCHE</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-start">
+            <span class="crn">
+              <i class="mnb"></i><i class="dck"></i>
+              <u class="tl"></u><u class="bl"></u><u class="br"></u><u class="tr on"></u>
+            </span>
+            <span class="mono" style="font-size:8.5px;letter-spacing:.1em;color:var(--ns-faint)">HAUT-DROITE</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-start">
+            <span class="crn">
+              <i class="mnb"></i><i class="dck"></i>
+              <u class="tl"></u><u class="tr hov"></u><u class="br"></u><u class="bl on"></u>
+            </span>
+            <span class="mono" style="font-size:8.5px;letter-spacing:.1em;color:var(--ns-muted)">SURVOL — HAUT-DROITE</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-start">
+            <span class="crn dis">
+              <i class="mnb"></i><i class="dck"></i>
+              <u class="tl"></u><u class="tr"></u><u class="br"></u><u class="bl on"></u>
+            </span>
+            <span class="mono" style="font-size:8.5px;letter-spacing:.1em;color:var(--ns-disabled)">DÉSACTIVÉ — WIDGET MASQUÉ</span>
+          </div>
+        </div>
+        <p class="note"><b>Pourquoi un écran en réduction et non un segment.</b> Les quatre valeurs sont des <b>positions</b>, pas des mots. En segment il faudrait aligner « bas-gauche · bas-droite · haut-gauche · haut-droite » : quatre libellés de deux mots, la ligne la plus longue de la fenêtre, et il faudrait les <i>lire</i> pour savoir laquelle est active. La figure, elle, se voit. C'est de surcroît le dessin exact du <b>Design System §07</b> : le réglage et la planche montrent la même chose, ils ne peuvent donc pas diverger. Le bloc arrondi n'est <b>pas</b> le widget — c'est un repère de position ; la forme du widget appartient au lot Widget.</p>
+        <p class="note"><b>Pourquoi dans DESTINATION plutôt qu'en cinquième groupe.</b> Ce groupe ne dit pas « où va le fichier », il dit <b>ce qui se passe après la capture</b> : presse-papiers, dossier, nom, ouverture de l'éditeur, affichage du widget. Le coin suit immédiatement l'interrupteur qui décide de l'existence du widget, et il en dépend — widget masqué, le sélecteur se désactive, dernier état ci-dessus. Un cinquième groupe pour un seul réglage aurait séparé le widget de son propre interrupteur.</p>
+        <p class="note"><b>Ce qui n'est pas dessiné ici.</b> Barre de menus et Dock ne sont que des repères d'orientation : ils disent quel bord est le haut. La marge Windows et la barre des tâches ne figurent pas — les équivalences de plateforme se déclarent au <b>Design System §07</b> et nulle part ailleurs. Un Dock déplacé ou masqué ne change jamais le coin choisi, seulement la marge du coin concerné.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ 05 LA PURGE ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">05 — LA PURGE</span>
+      <p class="sec-i">Ce réglage a droit à sa propre section parce qu'il porte une <b>conséquence</b> et non une préférence : le presse-papiers à deux représentations oblige à écrire un fichier par capture.</p>
+      <p class="sec-i">L'utilisateur doit voir <b>où ça s'accumule</b> et <b>quand ça se vide</b>. Enterrer cela dans un sous-menu reviendrait à laisser un outil de capture remplir un disque en silence.</p>
+    </div>
+    <div class="sec-b">
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div class="blk" style="flex:1.15;min-width:340px">
+          <span class="lbl">LE GROUPE, EN ENTIER — TEL QU'IL APPARAÎT DANS LA FENÊTRE</span>
+          <div class="card" style="padding:var(--ns-s-5);border-color:var(--ns-danger-line)">
+            <div class="grp" style="color:var(--ns-danger);padding-top:0">DOSSIER TEMPORAIRE</div>
+            <div class="row">
+              <span class="row-l"><span class="row-t">Emplacement</span><span class="row-s">Un dossier de cache, pas un dossier de documents.</span></span>
+              <span class="fld" style="max-width:none;width:230px"><span class="mono" style="font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">~/Library/Caches/NovaShot</span></span>
+            </div>
+            <div class="row">
+              <span class="row-l"><span class="row-t">Purger automatiquement</span><span class="row-s">Au-delà de 7 jours.</span></span>
+              <span class="sw on"><i></i></span>
+            </div>
+            <div class="row">
+              <span class="row-l"><span class="row-t">Occupation</span><span class="row-s">34 fichiers.</span></span>
+              <span class="mono" style="font-size:11.5px;color:var(--ns-text-2)">212 Mo</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--ns-s-2);justify-content:flex-end;padding-top:var(--ns-s-4);border-top:1px solid var(--ns-border)">
+              <span class="btn b-dan">Purger maintenant</span>
+            </div>
+          </div>
+          <p class="note">Le bouton <b>danger</b> du Design System §03 sert ici pour la première et la seule fois du produit : c'est la seule action de l'App qui détruit quelque chose. Son fond reste discret — <span class="mono">--ns-danger-soft</span> sur <span class="mono">--ns-danger-line</span> — et ne devient un aplat qu'à l'enfoncement.</p>
+        </div>
+
+        <div class="blk" style="flex:1;min-width:300px">
+          <span class="lbl">CONFIRMATION — LA SEULE BOÎTE MODALE DU PRODUIT</span>
+          <div style="background:var(--ns-rail);border:1px solid var(--ns-border);border-radius:var(--ns-r-lg);padding:var(--ns-s-6) var(--ns-s-5);display:flex;justify-content:center">
+            <div style="width:100%;max-width:360px;background:var(--ns-raised);border:1px solid var(--ns-border-mid);border-radius:var(--ns-r-lg);box-shadow:var(--ns-e3);padding:var(--ns-s-5);display:flex;flex-direction:column;gap:var(--ns-s-3)">
+              <span style="display:flex;align-items:center;gap:10px;color:var(--ns-danger)"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-close"></use></svg><span style="font-family:var(--ns-font-display);font-weight:600;font-size:15px;color:var(--ns-text)">Purger le dossier temporaire ?</span></span>
+              <p class="note" style="font-size:12.5px;color:var(--ns-text-3)"><b>34 fichiers</b> et <b>212 Mo</b> seront supprimés définitivement. Les captures que vous avez enregistrées ailleurs ne sont pas concernées, et le presse-papiers n'est pas vidé.</p>
+              <p class="note" style="font-size:11.5px">Un chemin encore collé au presse-papiers cessera de pointer sur un fichier existant.</p>
+              <div style="display:flex;align-items:center;gap:var(--ns-s-2);justify-content:flex-end;padding-top:var(--ns-s-3);border-top:1px solid var(--ns-border-mid)">
+                <span class="btn b-gho">Annuler</span>
+                <span class="btn b-dan">Purger</span>
+              </div>
+            </div>
+          </div>
+          <p class="note">Elle n'apparaît que sur <b>Purger maintenant</b>. La purge automatique, elle, ne demande rien : elle a été autorisée une fois, au moment où l'interrupteur a été allumé.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ 06 LA PILE ============================ -->
+  <div class="sec">
+    <div class="sec-h">
+      <span class="sec-n">06 — LA PILE DES 10 DERNIÈRES</span>
+      <p class="sec-i">Un <b>filet de sécurité</b>, rien d'autre : retrouver la capture qu'on vient de fermer par erreur, la recopier, la rouvrir dans l'éditeur.</p>
+      <p class="sec-i"><b>Ce n'est pas une bibliothèque.</b> Pas de champ de recherche, pas d'étiquette, pas de tri, pas de stockage long. Dix captures, la onzième chasse la première.</p>
+      <p class="sec-i">La bibliothèque est en v2 — Design System §08, item 03. La pile ne lui ressemble pas de loin.</p>
+    </div>
+    <div class="sec-b">
+
+      <div class="blk">
+        <span class="lbl">PANNEAU — OUVERT DEPUIS L'ICÔNE DE BARRE DE MENUS</span>
+        <div class="win">
+          <div class="win-bar">
+            <span class="fx"><i class="c"></i><i class="m"></i><i class="z"></i></span>
+            <span class="win-t">Les 10 dernières</span>
+            <span class="win-r"><span class="mono" style="font-size:9.5px;color:var(--ns-faint)">la 11ᵉ chasse la 1ʳᵉ</span></span>
+          </div>
+          <div style="padding:var(--ns-s-5);background:var(--ns-panel);display:grid;grid-template-columns:repeat(5,1fr);gap:var(--ns-s-3)">
+
+            <!-- 1 — la plus récente, sélectionnée -->
+            <div class="stk sel">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:8%;top:12%;width:84%;height:70%"></i>
+                <i style="left:13%;top:22%;width:18%;height:6%"></i>
+                <i class="m" style="left:36%;top:22%;width:46%;height:6%"></i>
+                <i class="d" style="left:36%;top:36%;width:38%;height:6%"></i>
+                <i class="d" style="left:36%;top:50%;width:44%;height:6%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" style="color:var(--ns-plasma)"><use href="#i-zone"></use></svg><span style="color:var(--ns-plasma)">à l'instant</span></div>
+              <div class="meta">1284 × 812 · 486 Ko</div>
+            </div>
+
+            <!-- 2 — annotée -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:6%;top:10%;width:88%;height:76%"></i>
+                <i class="d" style="left:12%;top:24%;width:52%;height:6%"></i>
+                <i class="m" style="left:12%;top:38%;width:34%;height:6%"></i>
+                <i class="d" style="left:12%;top:52%;width:60%;height:6%"></i>
+                <i class="a" style="left:44%;top:30%;width:38%;height:36%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-window"></use></svg>il y a 4 min<span style="color:var(--ns-annot)">·</span><span style="color:var(--ns-annot)">annotée</span></div>
+              <div class="meta">912 × 604 · 331 Ko</div>
+            </div>
+
+            <!-- 3 — survolée, actions découvertes -->
+            <div class="stk hov" style="position:relative">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:10%;top:14%;width:80%;height:68%"></i>
+                <i class="m" style="left:16%;top:26%;width:40%;height:7%"></i>
+                <i class="d" style="left:16%;top:42%;width:56%;height:7%"></i>
+                <i class="d" style="left:16%;top:58%;width:30%;height:7%"></i>
+                <div style="position:absolute;inset:0;background:var(--ns-veil);display:flex;align-items:center;justify-content:center;gap:6px">
+                  <span class="tbtn hov" style="width:24px;height:24px;background:var(--ns-raised)"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#i-copy"></use></svg></span>
+                  <span class="tbtn hov" style="width:24px;height:24px;background:var(--ns-raised)"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+                  <span class="tbtn hov" style="width:24px;height:24px;background:var(--ns-raised)"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#i-save"></use></svg></span>
+                </div>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-fullscreen"></use></svg>il y a 12 min</div>
+              <div class="meta">2560 × 1440 · 1,4 Mo</div>
+            </div>
+
+            <!-- 4 -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:5%;top:16%;width:90%;height:62%"></i>
+                <i class="d" style="left:10%;top:28%;width:24%;height:34%"></i>
+                <i class="m" style="left:38%;top:28%;width:50%;height:6%"></i>
+                <i class="d" style="left:38%;top:42%;width:42%;height:6%"></i>
+                <i class="d" style="left:38%;top:56%;width:46%;height:6%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-zone"></use></svg>il y a 26 min</div>
+              <div class="meta">744 × 512 · 208 Ko</div>
+            </div>
+
+            <!-- 5 -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:12%;top:18%;width:76%;height:58%"></i>
+                <i class="m" style="left:18%;top:30%;width:36%;height:7%"></i>
+                <i class="d" style="left:18%;top:46%;width:52%;height:7%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-window"></use></svg>il y a 41 min</div>
+              <div class="meta">1024 × 668 · 402 Ko</div>
+            </div>
+
+            <!-- 6 -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:7%;top:10%;width:86%;height:78%"></i>
+                <i class="d" style="left:13%;top:20%;width:60%;height:6%"></i>
+                <i class="d" style="left:13%;top:34%;width:44%;height:6%"></i>
+                <i class="m" style="left:13%;top:48%;width:52%;height:6%"></i>
+                <i class="d" style="left:13%;top:62%;width:36%;height:6%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-zone"></use></svg>il y a 1 h</div>
+              <div class="meta">640 × 388 · 142 Ko</div>
+            </div>
+
+            <!-- 7 -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:9%;top:20%;width:82%;height:56%"></i>
+                <i class="m" style="left:15%;top:32%;width:28%;height:8%"></i>
+                <i class="d" style="left:48%;top:32%;width:38%;height:8%"></i>
+                <i class="d" style="left:15%;top:52%;width:66%;height:8%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-zone"></use></svg>il y a 2 h</div>
+              <div class="meta">880 × 460 · 267 Ko</div>
+            </div>
+
+            <!-- 8 -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:4%;top:12%;width:92%;height:72%"></i>
+                <i class="d" style="left:9%;top:22%;width:20%;height:52%"></i>
+                <i class="d" style="left:33%;top:22%;width:58%;height:7%"></i>
+                <i class="m" style="left:33%;top:38%;width:40%;height:7%"></i>
+                <i class="d" style="left:33%;top:54%;width:50%;height:7%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-fullscreen"></use></svg>il y a 3 h</div>
+              <div class="meta">2560 × 1440 · 1,1 Mo</div>
+            </div>
+
+            <!-- 9 -->
+            <div class="stk">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:14%;top:22%;width:72%;height:54%"></i>
+                <i class="m" style="left:20%;top:34%;width:44%;height:8%"></i>
+                <i class="d" style="left:20%;top:54%;width:32%;height:8%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-window"></use></svg>hier</div>
+              <div class="meta">1180 × 720 · 512 Ko</div>
+            </div>
+
+            <!-- 10 — la plus ancienne, prochaine à sortir -->
+            <div class="stk" style="opacity:.55">
+              <div class="th" style="height:74px">
+                <i class="p" style="left:8%;top:16%;width:84%;height:64%"></i>
+                <i class="d" style="left:14%;top:28%;width:50%;height:7%"></i>
+                <i class="d" style="left:14%;top:46%;width:36%;height:7%"></i>
+              </div>
+              <div class="meta"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#i-zone"></use></svg>hier</div>
+              <div class="meta" style="color:var(--ns-disabled)">la prochaine à sortir</div>
+            </div>
+          </div>
+          <div class="win-foot" style="border-top:1px solid var(--ns-border)">
+            <span class="mono" style="font-size:9.5px;color:var(--ns-faint)">10 / 10 · les fichiers restent dans le dossier temporaire jusqu'à la purge</span>
+            <span style="flex:1"></span>
+            <span class="btn b-gho sm">Vider la pile</span>
+          </div>
+        </div>
+        <p class="note"><b>Trois actions par vignette</b>, découvertes au survol : <b>copier</b>, <b>annoter</b>, <b>enregistrer</b>. Elles reprennent les icônes du Design System §04 — l'outil <i>flèche</i> tient lieu d'icône pour « annoter », puisque c'est l'outil par défaut de l'éditeur. Aucune vignette ne porte de bouton de suppression individuel : ce qui sort de la pile sort par l'âge, et ce qui disparaît du disque disparaît par la purge.</p>
+      </div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div class="blk" style="flex:1;min-width:300px">
+          <span class="lbl">CE QUE LA PILE N'A PAS — ET NE DOIT PAS AVOIR</span>
+          <div class="grid1" style="grid-template-columns:1fr 1fr">
+            <div style="background:var(--ns-panel);padding:16px 15px;display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:600;color:var(--ns-disabled);text-decoration:line-through">Champ de recherche</span><span class="mono" style="font-size:9px;color:var(--ns-faint)">V2 · BIBLIOTHÈQUE</span></div>
+            <div style="background:var(--ns-panel);padding:16px 15px;display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:600;color:var(--ns-disabled);text-decoration:line-through">Étiquettes, tags</span><span class="mono" style="font-size:9px;color:var(--ns-faint)">V2 · BIBLIOTHÈQUE</span></div>
+            <div style="background:var(--ns-panel);padding:16px 15px;display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:600;color:var(--ns-disabled);text-decoration:line-through">Tri, filtres, dossiers</span><span class="mono" style="font-size:9px;color:var(--ns-faint)">V2 · BIBLIOTHÈQUE</span></div>
+            <div style="background:var(--ns-panel);padding:16px 15px;display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:600;color:var(--ns-disabled);text-decoration:line-through">Stockage long, historique</span><span class="mono" style="font-size:9px;color:var(--ns-faint)">V2 · BIBLIOTHÈQUE</span></div>
+          </div>
+          <p class="note">Une pile qui gagne un champ de recherche est une bibliothèque qui s'ignore. La borne est <b>dix</b>, et elle est dans le titre de la fenêtre — pas dans une préférence.</p>
+        </div>
+        <div class="blk" style="flex:1;min-width:300px">
+          <span class="lbl">PILE VIDE — L'ÉTAT DU PREMIER JOUR</span>
+          <div class="card" style="padding:var(--ns-s-7) var(--ns-s-5);display:flex;flex-direction:column;align-items:center;gap:var(--ns-s-3);text-align:center">
+            <svg width="34" height="34" viewBox="0 0 96 96" style="color:var(--ns-disabled)"><use href="#ns-mark-ink"></use></svg>
+            <span style="font-family:var(--ns-font-display);font-weight:600;font-size:14px;color:var(--ns-text-2)">Aucune capture pour l'instant</span>
+            <span style="font-size:12px;line-height:1.6;color:var(--ns-muted);max-width:280px">Les dix dernières apparaîtront ici. Pour commencer, appuyez sur <span class="kbd sm">⌥</span> <span class="kbd sm">S</span>.</span>
+          </div>
+          <p class="note">L'état vide ne propose <b>rien à configurer</b> et n'ouvre aucun assistant : il rappelle le seul geste à connaître. Le mark y passe en encre <span class="mono">--ns-disabled</span> — une planche vide n'est pas un état actif.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================ PIED DE PAGE ============================ -->
+  <div style="display:flex;align-items:center;gap:16px;padding-top:28px;margin-top:20px;border-top:1px solid var(--ns-border-mid);flex-wrap:wrap">
+    <span style="display:flex;align-items:center;gap:11px;color:var(--ns-text-2)"><svg width="20" height="20" viewBox="0 0 96 96"><use href="#ns-mark-ink"></use></svg><span class="mono" style="font-size:10px;color:var(--ns-muted)">NovaShot · App · ce qui vit dans une fenêtre — <span style="color:var(--ns-text-2)">4 outils</span>, une purge visible, une pile de <span style="color:var(--ns-text-2)">10</span></span></span>
+    <span style="flex:1"></span>
+    <a class="mono" href="./NovaShot Design System.dc.html" style="font-size:10px">le design system ↗</a>
+    <a class="mono" href="./NovaShot Widget.dc.html" style="font-size:10px">le widget ↗</a>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

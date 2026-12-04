@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NovaShot",
+  "version": "0.2.1",
+  "identifier": "com.novashot.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "NovaShot",
+        "width": 800,
+        "height": 600,
+        "backgroundColor": "#08090b",
+        "dragDropEnabled": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,msEdgeLens",
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$LOCALAPPDATA/NovaShot/temp/**"]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI0QTc2NTgyN0ZBNTJDRTEKUldUaExLVi9nbVduSkVneE1scDN2RStVWUJ4cTlPajBZbmVNS1B6Z0NTZFRkcUhZNHB1SFdyZDMK",
+      "endpoints": [
+        "https://github.com/jeromebaudy64/nova-shot-releases/releases/latest/download/latest.json"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi"],
+    "createUpdaterArtifacts": true,
+    "publisher": "Digital Novator",
+    "copyright": "© 2026 Digital Novator",
+    "category": "Productivity",
+    "license": "MIT",
+    "shortDescription": "NovaShot — capture d'écran vers le presse-papiers",
+    "longDescription": "NovaShot — capturez une zone, une fenêtre ou l'écran : l'image et le chemin du fichier partent automatiquement au presse-papiers. Coller dans un email donne l'image, coller dans un terminal d'agent donne le chemin.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "signCommand": {
+        "cmd": "powershell",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "../scripts/sign-windows.ps1",
+          "-Path",
+          "%1"
+        ]
+      }
+    }
+  }
+}

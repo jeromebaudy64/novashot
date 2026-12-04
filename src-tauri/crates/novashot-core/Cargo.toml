@@ -1,0 +1,9 @@
+[package]
+name = "novashot-core"
+version = "0.1.0"
+edition = "2021"
+description = "NovaShot OS-agnostic traits and orchestrator"
+license = "MIT"
+publish = false
+
+[dependencies]

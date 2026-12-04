@@ -1,0 +1,139 @@
+:global(html[data-surface="widget"]),
+:global(html[data-surface="widget"] body),
+:global(html[data-surface="widget"] #root) {
+  background: var(--ns-bg);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.shell {
+  width: 270px;
+  height: 174px;
+  padding: 7px;
+  box-sizing: border-box;
+  background: transparent;
+  user-select: none;
+  overflow: visible;
+}
+
+.widget {
+  position: relative;
+  width: 256px;
+  height: 160px;
+  border-radius: var(--ns-r-xl);
+  box-shadow: var(--ns-e3);
+  overflow: visible;
+}
+
+.widget.err {
+  box-shadow: var(--ns-e3), 0 0 0 1px var(--ns-danger-line);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--ns-r-xl);
+  pointer-events: none;
+  display: block;
+}
+
+.lift {
+  background: var(--ns-lift);
+  color: var(--ns-lift-ink);
+  box-shadow: var(--ns-e-lift);
+  border: 0;
+  cursor: pointer;
+  font-family: var(--ns-font-ui);
+}
+
+.lift:hover:not(:disabled) {
+  background: var(--ns-lift-hi);
+  box-shadow: var(--ns-e-lift-hi);
+}
+
+.lift:disabled {
+  background: var(--ns-lift-off);
+  color: var(--ns-lift-ink-off);
+  box-shadow: 0 0 0 1px var(--ns-lift-edge);
+  cursor: default;
+}
+
+.corner {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ns-corner-d);
+  height: var(--ns-corner-d);
+  border-radius: 50%;
+  z-index: 3;
+  padding: 0;
+}
+
+.tl {
+  top: var(--ns-corner-off);
+  left: var(--ns-corner-off);
+}
+
+.tr {
+  top: var(--ns-corner-off);
+  right: var(--ns-corner-off);
+}
+
+.br {
+  bottom: var(--ns-corner-off);
+  right: var(--ns-corner-off);
+}
+
+.pills {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ns-s-2);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pill {
+  pointer-events: auto;
+  height: var(--ns-h-lg);
+  padding: 0 var(--ns-s-5);
+  border-radius: var(--ns-r-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status {
+  position: absolute;
+  top: var(--ns-s-2);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: var(--ns-font-mono);
+  font-size: 9.5px;
+  padding: 3px 8px;
+  border-radius: var(--ns-r-xs);
+  background: var(--ns-hud-bg);
+  border: 1px solid var(--ns-hud-line);
+  color: var(--ns-hud-text);
+  white-space: nowrap;
+  pointer-events: none;
+  max-width: 196px;
+  overflow: hidden;
+}
+
+.check {
+  color: var(--ns-plasma);
+}
+
+.fail {
+  color: var(--ns-danger);
+}

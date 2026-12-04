@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "settings-updater",
+  "description": "Updater settings-only: allow-check-for-update + allow-install-update. Not registered as app ACL (that would deny overlay/widget commands). Isolation = this file's windows list + capture-path grep.",
+  "windows": ["settings"],
+  "permissions": []
+}

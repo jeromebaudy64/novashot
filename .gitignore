@@ -1,0 +1,37 @@
+# --- Runtime et artefacts du canvas Claude Design (régénérés, jamais écrits à la main) ---
+support.js
+.thumbnail
+
+# --- Mémoire agent locale (spécifique à la machine et à la session) ---
+.nova/
+
+# --- Captures de référence (matière source lourde, conservée hors git) ---
+maquette/import/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Build applicatif ---
+node_modules
+/dist
+dist-ssr
+/src-tauri/target
+*.local
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Artefacts OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Banc capture 0.3 (PNG d'écrans réels, jamais committés) ---
+roadmap/phase-0-fondations/verdicts/artifacts/
